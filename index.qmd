@@ -47,8 +47,18 @@ geom_point(aes(x = fitted, y = R)) +
 geom_abline(intercept = 0, slope = 1, color = "dodgerblue", 
   linetype = "dashed", linewidth = 1) +
 labs(x = "Fitted Values",
+y = "Observed",
+title = "Fitted vs. Observed of Epic Baseball Stats data")
+
+bb_team_aug <- broom::augment(bb_team_fit)
+bb_team_aug |>
+ggplot(aes(x = .fitted, y = .resid)) +
+geom_point() +
+geom_smooth(method = "lm", se = 0) +
+labs(x = "Fitted Values",
 y = "Residuals",
 title = "Fitted vs. Residuals of Epic Baseball Stats data")
+
 ```
 
 ## Going beyond the baseline
