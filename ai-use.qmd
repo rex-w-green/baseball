@@ -1,13 +1,13 @@
 ---
 title: "AI Use and Verification"
 description: "A concise record of AI-supported work on this project."
-author: "Hayden Barrett, Spencer Crawford, Rex Green"
+author: "Barrett H, Crawford S, Green R"
 ---
 
 
 ## Starting point
 
-**Claude:11/16/2026:** 
+**Claude:11/30/2026:** 
 
 **Before using AI for the required extension, briefly state your question, course-based core model, baseline result, and the specific limitation or opportunity you wanted to address.**
 

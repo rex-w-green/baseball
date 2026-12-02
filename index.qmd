@@ -10,8 +10,6 @@ description: "Replace with a brief description for link previews."
 
 ::: {.callout-tip}
 This template suggests one way to tell the story. You may rename, combine, or reorder headings and add, remove, or move code chunks. Use plots, tables, selected model output, and prose in whatever combination best communicates your evidence. Keep every required part easy to find, use no more than four primary figures or tables, and delete this note and all bold prompts before submitting.
-
-Test
 :::
 
 ## The question
@@ -33,6 +31,11 @@ library(car)
 ```{r}
 #| echo: false
 #| warning: false
+
+
+
+
+
 bb_teams <- Teams |>
   filter( yearID > 2020) |>
   mutate(SLG = (H + X2B + 2* X3B + 3* HR) / AB) |>
@@ -41,6 +44,9 @@ bb_teams <- Teams |>
 
 bb_team_fit <- lm(R ~ SLG + OBP + K_rate, data = bb_teams)
 bb_teams$fitted <- predict(bb_team_fit)
+
+broom::tidy(bb_team_fit)
+broom::glance(bb_team_fit)
 
 #Graphing our data
 bb_teams |>
