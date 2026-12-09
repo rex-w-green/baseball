@@ -73,6 +73,11 @@ title = "Fitted vs. Residuals of Epic Baseball Stats data")
 
 **Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
 
+Lasso:
+
+Diagnostics and robustness:
+
+
 ### Replace with a question or finding
 
 **Present one method and its most useful evidence.**
@@ -106,6 +111,6 @@ Details are in the [AI-use record](ai-use.qmd).
 ## Data and code
 
 - **Data:** Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.
-- **Repository:** Replace with your repository URL.
+- **Repository:** (https://github.com/rex-w-green/baseball)
 - [AI-use record](ai-use.qmd)
 - **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
