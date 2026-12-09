@@ -34,9 +34,6 @@ library(patchwork)
 #| warning: false
 
 
-
-
-
 bb_teams <- Teams |>
   filter( yearID > 2020) |>
   mutate(SLG = (H + X2B + 2* X3B + 3* HR) / AB) |>
