@@ -95,6 +95,17 @@
     "href": "index.html#data-and-code",
     "title": "Predicting Runs Scored in the MLB With Team Statistics",
     "section": "Data and code",
+<<<<<<< HEAD
+    "text": "Data and code\n\nData: Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.\nRepository: (https://github.com/rex-w-green/baseball)\nAI-use record\nOther sources: Cite package documentation, articles, code, and other sources that materially informed the work."
+  },
+  {
+    "objectID": "index.html#appendix",
+    "href": "index.html#appendix",
+    "title": "Predicting Runs Scored in the MLB With Team Statistics",
+    "section": "Appendix",
+    "text": "Appendix\n\nLINE assumptions\nThis model follows assumptions that should be made in order to run linear regression as follows\n\n\nShow code\n#Graphing our data\nLinearity &lt;- bb_teams |&gt;\nggplot() +\ngeom_point(aes(x = fitted, y = R)) +\ngeom_abline(intercept = 0, slope = 1, color = \"dodgerblue\", \n  linetype = \"dashed\", linewidth = 1) +\nlabs(x = \"Fitted Values\",\ny = \"Observed\",\ntitle = \"Fitted vs. Observed of Epic Baseball Stats data\")\n\nbb_team_aug &lt;- broom::augment(bb_team_fit)\nEqual_var &lt;- bb_team_aug |&gt;\nggplot(aes(x = .fitted, y = .resid)) +\ngeom_point() +\ngeom_smooth(method = \"lm\", se = 0) +\nlabs(x = \"Fitted Values\",\ny = \"Residuals\",\ntitle = \"Fitted vs. Residuals of Epic Baseball Stats data\")\n\nLinearity + Equal_var\n\n\n\n\n\n\n\n\n\nShow code\nqqnorm(resid(bb_team_fit)) ; qqline(resid(bb_team_fit), col = \"#2f5f8f\")"
+=======
     "text": "Data and code\n\nData: Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.\nRepository: GitHub Repository\nAI-use record\nOther sources: Cite package documentation, articles, code, and other sources that materially informed the work."
+>>>>>>> 27e792d775176865b189f099e0d97b83e3f8397f
   }
 ]
