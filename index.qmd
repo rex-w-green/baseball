@@ -188,7 +188,7 @@ geom_abline(intercept = 0, slope = 1, color = "dodgerblue",
   linetype = "dashed", linewidth = 1) +
 labs(x = "Fitted Values",
 y = "Observed",
-title = "Fitted vs. Observed of Epic Baseball Stats data")
+title = "Fitted vs. Observed Values")
 
 
 Equal_var <- bb_teams_optimal |>
@@ -197,7 +197,7 @@ geom_point() +
 geom_smooth(method = "lm", se = 0) +
 labs(x = "Fitted Values",
 y = "Residuals",
-title = "Fitted vs. Residuals of Epic Baseball Stats data")
+title = "Fitted vs. Residuals")
 
 Linearity + Equal_var
 qqnorm(resid(bb_team_optimal_fit)) ; qqline(resid(bb_team_optimal_fit), col = "#2f5f8f")
@@ -208,7 +208,7 @@ qqnorm(resid(bb_team_optimal_fit)) ; qqline(resid(bb_team_optimal_fit), col = "#
 ### Model diagnostics 
 
 ```{r}
-Optimal_bb_teams <- bb_teams_reduced |> 
+optimal_bb_teams <- bb_teams_reduced |> 
   select(c(R, SLG, OBP, SB_success)) 
 
 corrplot::corrplot(cor(optimal_bb_teams |> select(-R) ),
