@@ -35,6 +35,7 @@ library(gridExtra)
 library(patchwork)
 library(glmnet)
 library(bestglm)
+library(leaps)
 ```
 
 ```{r}
@@ -69,6 +70,8 @@ broom::glance(bb_team_fit)
 ### LASSO
 LASSO is a shrinkage method that deliberately introduces a small amount of bias to the model in exchange for a small reduction in variance. It has the additional advantages of being able to shrink coefficients all the way to 0, it functions as a variable selection method, and it reduces the variance in the predictors.
 
+
+
 ```{r}
 # building new variables
 bb_teams <- bb_teams |>
@@ -86,6 +89,19 @@ best_subsets_aic <- bestglm(bb_teams_reduced, IC = "AIC",
 best_subsets_aic$BestModels
 best_subsets_bic$BestModels
 
+best_subsets <- regsubsets(R ~ ., data = bb_teams_reduced,
+  method = "exhaustive", nbest = 10, nvmax = 6)
+
+results <- summary(best_subsets)
+
+# table of models, like bestglm's $BestModels
+models <- data.frame(results$which[, -1], adjr2 = results$adjr2,
+  row.names = NULL)
+
+# top 10 by adjusted R squared (higher is better)
+head(models[order(-models$adjr2), ], 10)
+
+#Lasso stuff
 bb_teams_x <- model.matrix(R ~ OBP + SLG + K_rate + BB_to_K + HR_rate + 
   SB_success, data = bb_teams)[, -1]
 bb_teams_y <- bb_teams$R
@@ -105,6 +121,19 @@ lasso_cv <- cv.glmnet(
 
 lasso_cv
 ```
+
+## Optimal model
+
+
+```{r}
+bb_team_optimal_fit <- lm(R ~ SLG + OBP + SB_success, data = bb_teams)
+bb_teams$fitted <- predict(bb_team_optimal_fit)
+summary(bb_team_optimal_fit)
+```
+
+
+
+
 
 ## A new direction with AI
 
