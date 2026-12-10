@@ -32,8 +32,6 @@ library(patchwork)
 ```{r}
 #| echo: false
 #| warning: false
-
-
 bb_teams <- Teams |>
   filter( yearID > 2020) |>
   mutate(SLG = (H + X2B + 2* X3B + 3* HR) / AB) |>
@@ -52,25 +50,20 @@ broom::glance(bb_team_fit)
 
 **Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
 
-Lasso:
-
-Diagnostics and robustness:
-
-
-### Replace with a question or finding
-
-**Present one method and its most useful evidence.**
-
-```{r}
-# Analysis code for this part.
-```
-
-### Replace with another question or finding
+## Diagnostics and Robustness
 
 **Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
 
 ```{r}
+# Analysis code for this part. 
+```
+
+### LASSO
+LASSO is a shrinkage method that deliberately introduces a small amount of bias to the model in exchange for a small reduction in variance. It has the additional advantages of being able to shrink coefficients all the way to 0, it functions as a variable selection method, and it reduces the variance in the predictors.
+
+```{r}
 # Analysis code for this part.
+# Hits, X2B
 ```
 
 ## A new direction with AI
