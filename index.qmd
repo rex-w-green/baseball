@@ -8,10 +8,6 @@ description: ""
 
 **Narrative word count:** Replace with a number from 750 to 1,000. Checking for render.
 
-::: {.callout-tip}
-This template suggests one way to tell the story. You may rename, combine, or reorder headings and add, remove, or move code chunks. Use plots, tables, selected model output, and prose in whatever combination best communicates your evidence. Keep every required part easy to find, use no more than four primary figures or tables, and delete this note and all bold prompts before submitting.
-:::
-
 ## The question
 
 **In one or two short paragraphs, introduce the setting, audience, focused research question, data source, observational unit, response, important predictors, and one important data limitation. Lead with what makes the question worth answering.**
@@ -46,6 +42,15 @@ bb_teams <- Teams |>
   mutate(OBP = (H + HBP + BB) / (AB + HBP + BB + SF)) |>
   mutate(K_rate = SO / AB)
 
+# building new variables
+bb_teams <- bb_teams |>
+  mutate(BB_to_K = BB / SO) |>
+  mutate(HR_rate = HR / AB) |>
+  mutate(SB_success = SB / (CS + SB))
+
+bb_teams_reduced <- bb_teams[, c("OBP", "SLG", "K_rate", 
+  "BB_to_K", "HR_rate", "SB_success", "R")]
+
 bb_team_fit <- lm(R ~ SLG + OBP + K_rate, data = bb_teams)
 bb_teams$fitted <- predict(bb_team_fit)
 
@@ -58,26 +63,31 @@ broom::glance(bb_team_fit)
 
 **Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
 
-## Diagnostics and Robustness
+### Diagnostics and Robustness
 
 **Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
 
 ```{r}
+bb_team_reduced_fit <- lm(R ~ OBP + SLG + K_rate + BB_to_K + HR_rate + SB_success, data = bb_teams_reduced)
 
+broom::augment(bb_team_reduced_fit)
+
+corrplot::corrplot(cor(bb_teams_reduced |> select(-R) ),
+  method = "color",
+  type = "upper",
+  addCoef.col = "black",
+  number.cex = 0.7)
+
+
+vif(bb_team_reduced_fit)
+max(vif(bb_team_reduced_fit))
+mean(vif(bb_team_reduced_fit))
 ```
 
 ### LASSO
 LASSO is a shrinkage method that deliberately introduces a small amount of bias to the model in exchange for a small reduction in variance. It has the additional advantages of being able to shrink coefficients all the way to 0, it functions as a variable selection method, and it reduces the variance in the predictors.
 
 ```{r}
-# building new variables
-bb_teams <- bb_teams |>
-  mutate(BB_to_K = BB / SO) |>
-  mutate(HR_rate = HR / AB) |>
-  mutate(SB_success = SB / (CS + SB))
-
-bb_teams_reduced <- bb_teams[, c("OBP", "SLG", "K_rate", 
-  "BB_to_K", "HR_rate", "SB_success", "R")]
 
 best_subsets_bic <- bestglm(bb_teams_reduced, IC = "BIC", 
   method = "exhaustive", TopModels = 5)
