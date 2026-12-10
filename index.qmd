@@ -3,7 +3,7 @@ title: "Predicting Runs Scored in the MLB With Team Statistics"
 subtitle: "An Epic Stats Linear Model Project"
 author: "Barrett H, Crawford S, Green R"
 date: last-modified
-description: "Hayden is trying to edit"
+description: ""
 ---
 
 **Narrative word count:** Replace with a number from 750 to 1,000. Checking for render.
@@ -33,13 +33,13 @@ library(Lahman)
 library(car)
 library(gridExtra)
 library(patchwork)
+library(glmnet)
+library(bestglm)
 ```
 
 ```{r}
 #| echo: false
 #| warning: false
-
-
 bb_teams <- Teams |>
   filter( yearID > 2020) |>
   mutate(SLG = (H + X2B + 2* X3B + 3* HR) / AB) |>
@@ -58,25 +58,52 @@ broom::glance(bb_team_fit)
 
 **Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
 
-Lasso:
-
-Diagnostics and robustness:
-
-
-### Replace with a question or finding
-
-**Present one method and its most useful evidence.**
-
-```{r}
-# Analysis code for this part.
-```
-
-### Replace with another question or finding
+## Diagnostics and Robustness
 
 **Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
 
 ```{r}
-# Analysis code for this part.
+
+```
+
+### LASSO
+LASSO is a shrinkage method that deliberately introduces a small amount of bias to the model in exchange for a small reduction in variance. It has the additional advantages of being able to shrink coefficients all the way to 0, it functions as a variable selection method, and it reduces the variance in the predictors.
+
+```{r}
+# building new variables
+bb_teams <- bb_teams |>
+  mutate(BB_to_K = BB / SO) |>
+  mutate(HR_rate = HR / AB) |>
+  mutate(SB_success = SB / (CS + SB))
+
+bb_teams_reduced <- bb_teams[, c("OBP", "SLG", "K_rate", 
+  "BB_to_K", "HR_rate", "SB_success", "R")]
+
+best_subsets_bic <- bestglm(bb_teams_reduced, IC = "BIC", 
+  method = "exhaustive", TopModels = 5)
+best_subsets_aic <- bestglm(bb_teams_reduced, IC = "AIC", 
+  method = "exhaustive", TopModels = 5)
+best_subsets_aic$BestModels
+best_subsets_bic$BestModels
+
+bb_teams_x <- model.matrix(R ~ OBP + SLG + K_rate + BB_to_K + HR_rate + 
+  SB_success, data = bb_teams)[, -1]
+bb_teams_y <- bb_teams$R
+predictor_sd <- apply(bb_teams_x, 2, sd)
+
+set.seed(20261210)
+glmnet_fold_id <- sample(
+  rep(seq_len(10), length.out = nrow(bb_teams))
+)
+
+lasso_cv <- cv.glmnet(
+  x = bb_teams_x, y = bb_teams_y,
+  alpha = 1, standardize = TRUE,
+  type.measure = "mse",
+  foldid = glmnet_fold_id
+)
+
+lasso_cv
 ```
 
 ## A new direction with AI
