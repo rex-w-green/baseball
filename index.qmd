@@ -144,7 +144,6 @@ summary(bb_team_optimal_fit)
 
 
 
-
 ## A new direction with AI
 
 **Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
@@ -178,18 +177,21 @@ The appendix includes additional diagnostic information on our optimal model:
 This model follows assumptions that should be made in order to run linear regression as follows
 
 ```{r}
+bb_teams_optimal <- broom::augment(bb_team_optimal_fit)
+
+
 #Graphing our data
-Linearity <- bb_teams |>
+Linearity <- bb_teams_optimal |>
 ggplot() +
-geom_point(aes(x = fitted, y = R)) +
+geom_point(aes(x = .fitted, y = R)) +
 geom_abline(intercept = 0, slope = 1, color = "dodgerblue", 
   linetype = "dashed", linewidth = 1) +
 labs(x = "Fitted Values",
 y = "Observed",
 title = "Fitted vs. Observed of Epic Baseball Stats data")
 
-bb_team_aug <- broom::augment(bb_team_fit)
-Equal_var <- bb_team_aug |>
+
+Equal_var <- bb_teams_optimal |>
 ggplot(aes(x = .fitted, y = .resid)) +
 geom_point() +
 geom_smooth(method = "lm", se = 0) +
@@ -198,7 +200,7 @@ y = "Residuals",
 title = "Fitted vs. Residuals of Epic Baseball Stats data")
 
 Linearity + Equal_var
-qqnorm(resid(bb_team_fit)) ; qqline(resid(bb_team_fit), col = "#2f5f8f")
+qqnorm(resid(bb_team_optimal_fit)) ; qqline(resid(bb_team_optimal_fit), col = "#2f5f8f")
 
 
 ```
@@ -206,6 +208,19 @@ qqnorm(resid(bb_team_fit)) ; qqline(resid(bb_team_fit), col = "#2f5f8f")
 ### Model diagnostics 
 
 ```{r}
+Optimal_bb_teams <- bb_teams_reduced |> 
+  select(c(R, SLG, OBP, SB_success)) 
+
+corrplot::corrplot(cor(optimal_bb_teams |> select(-R) ),
+  method = "color",
+  type = "upper",
+  addCoef.col = "black",
+  number.cex = 0.7)
+
+
+vif(bb_team_optimal_fit)
+max(vif(bb_team_optimal_fit))
+mean(vif(bb_team_optimal_fit))
 ```
 
 
