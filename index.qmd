@@ -137,9 +137,14 @@ Details are in the [AI-use record](ai-use.qmd).
 - [AI-use record](ai-use.qmd)
 - **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
 
-## Appendix
+## Appendix {#appendix}
+The appendix includes additional diagnostic information on our optimal model:
 
-### LINE assumptions
+<details>
+<summary>Click to expand the appendix</summary>
+
+
+### LINE assumptions 
 
 This model follows assumptions that should be made in order to run linear regression as follows
 
@@ -168,3 +173,11 @@ qqnorm(resid(bb_team_fit)) ; qqline(resid(bb_team_fit), col = "#2f5f8f")
 
 
 ```
+
+### Model diagnostics 
+
+```{r}
+```
+
+
+</details>
