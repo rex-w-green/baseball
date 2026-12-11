@@ -158,8 +158,8 @@ We asked AI on its thoughts on how it could help us improve our model. This prom
 
 ```{r}
 #| label: setup-mixed
-#| message: false
-#| warning: false
+#| include: false
+
 
 theme_set(theme_minimal(base_size = 13))
 
@@ -305,6 +305,10 @@ ggplot(cv_long, aes(x = model, y = rmse)) +
   labs(x = NULL, y = "Held-out RMSE (runs)")
 ```
 
+### Summary
+
+Running this code with AI helped us understand that while our optimal model was helpful in trying to model Runs during our 5 seasons that we had selected (2021 - 2025), It did not include any possible variation that could be modeled by each individual season, or by each individual team. The AI ran some modeling to be able to split each individually and ran a mixed-effects model to be able to seperate the effect of each team. It also ran K-fold Cross validation to determine if the RMSE was better for our OLS, OLS + season, and our Mixed-effect model (Season + franchise), however it looks like the mean RMSE for each of these models was about the same, and it looks like the model did not improve too much with a mixed-effects model. 
+
 </details>
 
 Details are in the [AI-use record](ai-use.qmd).
@@ -374,9 +378,17 @@ corrplot::corrplot(cor(optimal_bb_teams |> select(-R) ),
   number.cex = 0.7)
 
 
-vif(bb_team_optimal_fit)
-max(vif(bb_team_optimal_fit))
-mean(vif(bb_team_optimal_fit))
+vif(bb_team_optimal_fit) |> 
+  as.data.frame() |> 
+  knitr::kable()
+
+max(vif(bb_team_optimal_fit)) |> 
+  as.data.frame() |> 
+  knitr::kable()
+
+mean(vif(bb_team_optimal_fit)) |> 
+  as.data.frame() |> 
+  knitr::kable()
 ```
 
 </details>
