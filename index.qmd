@@ -164,15 +164,6 @@ theme_set(theme_minimal(base_size = 13))
 bb_teams <- bb_teams |> mutate(year_f = factor(yearID))
 ```
 
-```{r}
-#| label: tbl-athletics
-#| tbl-cap: "The Athletics' relocation changed their teamID in 2025, but franchID stays constant"
-
-bb_teams |>
-  filter(teamID %in% c("OAK", "ATH")) |>
-  select(Season = yearID, teamID, franchID) |>
-  knitr::kable(align = "c")
-```
 
 ```{r}
 #| label: fig-ols-resid
