@@ -56,40 +56,56 @@ bb_teams_reduced <- bb_teams[, c("OBP", "SLG", "K_rate",
 
 bb_team_fit <- lm(R ~ SLG + OBP + K_rate, data = bb_teams)
 bb_teams$fitted <- predict(bb_team_fit)
-
-broom::tidy(bb_team_fit)
-broom::glance(bb_team_fit)
 ```
 
 ```{r}
+#| include: false
 g1 <- bb_teams_reduced |> 
   ggplot(aes(x = OBP, y = R)) +
-  geom_smooth(se = F) +
+  geom_point() +
+  geom_smooth(se = F, method = "lm") +
   labs(title = "Runs vs OBP Scatterplot", x = "On Base Percentage", y = "Runs")
 g2 <- bb_teams_reduced |> 
   ggplot(aes(x = SLG, y = R)) +
-  geom_smooth(se = F) +
+  geom_point()+
+  geom_smooth(se = F, method = "lm") +
   labs(title = "Runs vs SLG Scatterplot", x = "Slugging Percentage", y = "Runs")
 g3 <- bb_teams_reduced |> 
   ggplot(aes(x = K_rate, y = R)) +
-  geom_smooth(se = F) +
+  geom_point()+
+  geom_smooth(se = F, method = "lm") +
   labs(title = "Runs vs K_rate Scatterplot", x = "Strikeout Percentage", y = "Runs")
 g4 <- bb_teams_reduced |> 
-  ggplot(aes(x = BB_to_K, y = R)) +
-  geom_smooth(se = F) +
+  ggplot(aes(x = BB_to_K, y = R)) + 
+  geom_point() +
+  geom_smooth(se = F, method = "lm") +
   labs(title = "Runs vs BB_to_K Scatterplot", x = "Strike out to Walk Rate", y = "Runs")
 g5 <- bb_teams_reduced |> 
   ggplot(aes(x = HR_rate, y = R)) +
-  geom_smooth(se = F) +
+  geom_point()+
+  geom_smooth(se = F, method = "lm") +
   labs(title = "Runs vs HR_rate Scatterplot", x = "Homerun Rate", y = "Runs")
 g6 <- bb_teams_reduced |> 
   ggplot(aes(x = SB_success, y = R)) +
-  geom_smooth(se = F) +
+  geom_point()+
+  geom_smooth(se = F, method = "lm") +
   labs(title = "Runs vs SB_success Scatterplot", x = "Stolen Base Success Rate", y = "Runs")
-g1 + g2
-g3 + g4
-g5 + g6
 ```
+
+Below are shown the scatterplots for each of our 6 predictors compared to our response variable to be able to visually map our predictors. 
+
+<details>
+<summary> Click to view Scatterplots </summary>
+
+```{r plots}
+#| fig-width: 10
+#| fig-height: 3.5
+#| out-width: 100%
+g1 + g2 + g3
+g4 + g5 + g6
+```
+
+</details>
 
 ## Going beyond the baseline
 
@@ -102,7 +118,6 @@ We wanted to run some initial diagnostics on our model in order to be able to be
 ```{r}
 bb_team_reduced_fit <- lm(R ~ OBP + SLG + K_rate + BB_to_K + HR_rate + SB_success, data = bb_teams_reduced)
 
-broom::augment(bb_team_reduced_fit)
 
 corrplot::corrplot(cor(bb_teams_reduced |> select(-R) ),
   method = "color",
