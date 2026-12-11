@@ -145,8 +145,8 @@ best_subsets_bic <- bestglm(bb_teams_reduced, IC = "BIC",
   method = "exhaustive", TopModels = 3)
 best_subsets_aic <- bestglm(bb_teams_reduced, IC = "AIC", 
   method = "exhaustive", TopModels = 3)
-best_subsets_aic$BestModels
-best_subsets_bic$BestModels
+knitr::kable(best_subsets_aic$BestModels)
+knitr::kable(best_subsets_bic$BestModels)
 
 best_subsets <- regsubsets(R ~ ., data = bb_teams_reduced,
   method = "exhaustive", nbest = 10, nvmax = 6)
@@ -158,7 +158,7 @@ models <- data.frame(results$which[, -1], adjr2 = results$adjr2,
   row.names = NULL)
 
 # top 3 by adjusted R squared (higher is better)
-head(models[order(-models$adjr2), ], 3)
+knitr::kable(head(models[order(-models$adjr2), ], 3))
 ```
 
 ## Optimal model
@@ -166,7 +166,13 @@ head(models[order(-models$adjr2), ], 3)
 ```{r}
 bb_team_optimal_fit <- lm(R ~ SLG + OBP + SB_success, data = bb_teams)
 bb_teams$fitted <- predict(bb_team_optimal_fit)
-summary(bb_team_optimal_fit)
+
+knitr::kable(
+  summary(bb_team_optimal_fit)$coefficients,
+  digits = 4,
+  col.names = c("Estimate", "Std. Error", "t value", "Pr(>|t|)"),
+  caption = "Regression Summary"
+)
 ```
 
 Using bestsubsets we tested all possible models using our six predictors using criterions of AIC, BIC, and adjusted R\^2. We wanted to minimize the amount of predictors specifically because we are concerned with high multicollinearity in our model. With a lot of the top adjusted R\^2 being very close to each other, and the best for BIC and the 5th best AIC with only three predictors, we decided the model above to be the best. With the model above we solved our original multicollinearity problem with a max VIF below 10 and the average VIF below 5. See appendix for VIF and LINE assumptions.
