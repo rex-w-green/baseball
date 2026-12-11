@@ -20,7 +20,7 @@ We will be pulling our data from the Lahman data set that provides us with basic
 
 **Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.**
 
-While we can't fully solve our limitation of lack of advanced statistics we can combine some of our predictors in the data set to create a few that could be helpful in our analysis. The first is on base percentage which is simply every time a team gets a hit, takes a walk, or gets hit by a pitcher divided by it's total number of at bats (which is at bats, walks, hit by pitches, and sacrifce flys combined). Next is slugging percentage, being made up of singles plus doubles multiplied by 2, triples multiplied by 3, and homeruns multiplied by 4 all being divided at bats. Lastly for our base model we included strike out rate which was just total amount of strike outs divided by at bats. The reason why we used these three predictors as our baseline is because we felt that given our data set these three would be the best predictors to determine runs scored due to on base percentage representing how often a team could get on base, slugging percentage represented the amount of damage a team could do when they did get on base, and then strike out percentage because a strike out is almost always an automatic out.
+While we can't fully solve our limitation of lack of advanced statistics we can combine some of our predictors in the data set to create a few that could be helpful in our analysis. The first is on base percentage (OBP) which is simply every time a team gets a hit, takes a walk, or gets hit by a pitcher divided by it's total number of at bats (which is at bats, walks, hit by pitches, and sacrifce flys combined). Next is slugging percentage (SLG), being made up of singles plus doubles multiplied by 2, triples multiplied by 3, and homeruns multiplied by 4 all being divided at bats. Then we included strike out rate (K_rate) which was just total amount of strike outs divided by at bats. Walk to strikeout rate (BB_to_K rate) follows and is walks divided by strike outs. Next we have homerun rate (HR_rate) which is the amount of homeruns a team hit divided by their number of at bats. Lastly was stolen base success rate (SB_success) which was amount of stolen bases divided by both stolen bases and caught stealings. Once again with our focus being runs scored all these variables apply to the offense. The reason we chose these 6 predictors is due to wanting to avoid too much multicollinearity by including too many predictors that are closely related to one another. Overall we feel that these predictors could have a strong relationship with our response of scoring runs.
 
 ```{r}
 #| include: false
@@ -60,6 +60,36 @@ bb_teams$fitted <- predict(bb_team_fit)
 broom::tidy(bb_team_fit)
 broom::glance(bb_team_fit)
 
+```
+
+```{r}
+g1 <- bb_teams_reduced |> 
+  ggplot(aes(x = OBP, y = R)) +
+  geom_smooth(se = F) +
+  labs(title = "Runs vs OBP Scatterplot", x = "On Base Percentage", y = "Runs")
+g2 <- bb_teams_reduced |> 
+  ggplot(aes(x = SLG, y = R)) +
+  geom_smooth(se = F) +
+  labs(title = "Runs vs SLG Scatterplot", x = "Slugging Percentage", y = "Runs")
+g3 <- bb_teams_reduced |> 
+  ggplot(aes(x = K_rate, y = R)) +
+  geom_smooth(se = F) +
+  labs(title = "Runs vs K_rate Scatterplot", x = "Strikeout Percentage", y = "Runs")
+g4 <- bb_teams_reduced |> 
+  ggplot(aes(x = BB_to_K, y = R)) +
+  geom_smooth(se = F) +
+  labs(title = "Runs vs BB_to_K Scatterplot", x = "Strike out to Walk Rate", y = "Runs")
+g5 <- bb_teams_reduced |> 
+  ggplot(aes(x = HR_rate, y = R)) +
+  geom_smooth(se = F) +
+  labs(title = "Runs vs HR_rate Scatterplot", x = "Homerun Rate", y = "Runs")
+g6 <- bb_teams_reduced |> 
+  ggplot(aes(x = SB_success, y = R)) +
+  geom_smooth(se = F) +
+  labs(title = "Runs vs SB_success Scatterplot", x = "Stolen Base Success Rate", y = "Runs")
+g1 + g2
+g3 + g4
+g5 + g6
 ```
 
 ## Going beyond the baseline
