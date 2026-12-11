@@ -132,6 +132,7 @@ lasso_cv <- cv.glmnet(
 )
 
 lasso_cv
+summary(lasso_cv)
 ```
 
 ## Optimal model
