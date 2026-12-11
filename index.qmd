@@ -57,9 +57,6 @@ bb_teams_reduced <- bb_teams[, c("OBP", "SLG", "K_rate",
 bb_team_fit <- lm(R ~ SLG + OBP + K_rate, data = bb_teams)
 bb_teams$fitted <- predict(bb_team_fit)
 
-broom::tidy(bb_team_fit)
-broom::glance(bb_team_fit)
-
 ```
 
 ```{r}
@@ -94,11 +91,11 @@ g5 + g6
 
 ## Going beyond the baseline
 
-**Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
-
 ### Diagnostics and Robustness
 
 **Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
+
+We wanted to run some initial diagnostics on our model in order to be able to better understand our data. We especially wanted to check multicolinearity. We wanted to get an idea of any correlation between our predictions, as well as find the variance inflation factor for our model. 
 
 ```{r}
 bb_team_reduced_fit <- lm(R ~ OBP + SLG + K_rate + BB_to_K + HR_rate + SB_success, data = bb_teams_reduced)
@@ -112,10 +109,15 @@ corrplot::corrplot(cor(bb_teams_reduced |> select(-R) ),
   number.cex = 0.7)
 
 
-vif(bb_team_reduced_fit)
-max(vif(bb_team_reduced_fit))
-mean(vif(bb_team_reduced_fit))
+vif(bb_team_reduced_fit) |> 
+  as.data.frame() |> 
+  knitr::kable()
+
+max_vif <- max(vif(bb_team_reduced_fit))
+mean_vif <- mean(vif(bb_team_reduced_fit))
 ```
+
+As we start, we are seeing a lot of issues with correlation and with vif. Multiple predictors that we have are correlated, which could produce issues with multicolinearity. This is also backed up by checking our vif for this model. Multiple predictors have a vif > 10, with our biggest vif being `r max_vif`. In addition to this our mean vif, `r mean_vif` is greater than 5. We would want to consider running best subsets to find the best predictors to use for our model that would avoid these issues.
 
 ### LASSO
 
@@ -186,8 +188,8 @@ We asked AI on its thoughts on how it could help us improve our model. This prom
 
 ```{r}
 #| label: setup-mixed
-#| message: false
-#| warning: false
+#| include: false
+
 
 theme_set(theme_minimal(base_size = 13))
 
@@ -333,6 +335,10 @@ ggplot(cv_long, aes(x = model, y = rmse)) +
   labs(x = NULL, y = "Held-out RMSE (runs)")
 ```
 
+### Summary
+
+Running this code with AI helped us understand that while our optimal model was helpful in trying to model Runs during our 5 seasons that we had selected (2021 - 2025), It did not include any possible variation that could be modeled by each individual season, or by each individual team. The AI ran some modeling to be able to split each individually and ran a mixed-effects model to be able to seperate the effect of each team. It also ran K-fold Cross validation to determine if the RMSE was better for our OLS, OLS + season, and our Mixed-effect model (Season + franchise), however it looks like the mean RMSE for each of these models was about the same, and it looks like the model did not improve too much with a mixed-effects model. 
+
 </details>
 
 Details are in the [AI-use record](ai-use.qmd).
@@ -402,9 +408,17 @@ corrplot::corrplot(cor(optimal_bb_teams |> select(-R) ),
   number.cex = 0.7)
 
 
-vif(bb_team_optimal_fit)
-max(vif(bb_team_optimal_fit))
-mean(vif(bb_team_optimal_fit))
+vif(bb_team_optimal_fit) |> 
+  as.data.frame() |> 
+  knitr::kable()
+
+max(vif(bb_team_optimal_fit)) |> 
+  as.data.frame() |> 
+  knitr::kable()
+
+mean(vif(bb_team_optimal_fit)) |> 
+  as.data.frame() |> 
+  knitr::kable()
 ```
 
 </details>

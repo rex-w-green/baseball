@@ -2608,7 +2608,10 @@ vertical-align: -.125em;
   <li><a href="#lasso" id="toc-lasso" class="nav-link" data-scroll-target="#lasso">LASSO</a></li>
   </ul></li>
   <li><a href="#optimal-model" id="toc-optimal-model" class="nav-link" data-scroll-target="#optimal-model">Optimal model</a></li>
-  <li><a href="#a-new-direction-with-ai" id="toc-a-new-direction-with-ai" class="nav-link" data-scroll-target="#a-new-direction-with-ai">A new direction with AI</a></li>
+  <li><a href="#a-new-direction-with-ai" id="toc-a-new-direction-with-ai" class="nav-link" data-scroll-target="#a-new-direction-with-ai">A new direction with AI</a>
+  <ul class="collapse">
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  </ul></li>
   <li><a href="#what-this-means" id="toc-what-this-means" class="nav-link" data-scroll-target="#what-this-means">What this means</a></li>
   <li><a href="#data-and-code" id="toc-data-and-code" class="nav-link" data-scroll-target="#data-and-code">Data and code</a></li>
   <li><a href="#appendix" id="toc-appendix" class="nav-link" data-scroll-target="#appendix">Appendix</a>
@@ -2669,6 +2672,7 @@ vertical-align: -.125em;
 <section id="what-the-baseline-shows" class="level2">
 <h2 class="anchored" data-anchor-id="what-the-baseline-shows">What the baseline shows</h2>
 <p><strong>Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.</strong></p>
+<<<<<<< HEAD
 <p>While we can’t fully solve our limitation of lack of advanced statistics we can combine some of our predictors in the data set to create a few that could be helpful in our analysis. The first is on base percentage (OBP) which is simply every time a team gets a hit, takes a walk, or gets hit by a pitcher divided by it’s total number of at bats (which is at bats, walks, hit by pitches, and sacrifce flys combined). Next is slugging percentage (SLG), being made up of singles plus doubles multiplied by 2, triples multiplied by 3, and homeruns multiplied by 4 all being divided at bats. Then we included strike out rate (K_rate) which was just total amount of strike outs divided by at bats. Walk to strikeout rate (BB_to_K rate) follows and is walks divided by strike outs. Next we have homerun rate (HR_rate) which is the amount of homeruns a team hit divided by their number of at bats. Lastly was stolen base success rate (SB_success) which was amount of stolen bases divided by both stolen bases and caught stealings. Once again with our focus being runs scored all these variables apply to the offense. The reason we chose these 6 predictors is due to wanting to avoid too much multicollinearity by including too many predictors that are closely related to one another. Overall we feel that these predictors could have a strong relationship with our response of scoring runs.</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
@@ -2747,19 +2751,28 @@ vertical-align: -.125em;
 </div>
 </div>
 </div>
+=======
+<p>While we can’t fully solve our limitation of lack of advanced statistics we can combine some of our predictors in the data set to create a few that could be helpful in our analysis. The first is on base percentage which is simply every time a team gets a hit, takes a walk, or gets hit by a pitcher divided by it’s total number of at bats (which is at bats, walks, hit by pitches, and sacrifce flys combined). Next is slugging percentage, being made up of singles plus doubles multiplied by 2, triples multiplied by 3, and homeruns multiplied by 4 all being divided at bats. Lastly for our base model we included strike out rate which was just total amount of strike outs divided by at bats. The reason why we used these three predictors as our baseline is because we felt that given our data set these three would be the best predictors to determine runs scored due to on base percentage representing how often a team could get on base, slugging percentage represented the amount of damage a team could do when they did get on base, and then strike out percentage because a strike out is almost always an automatic out.</p>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </section>
 <section id="going-beyond-the-baseline" class="level2">
 <h2 class="anchored" data-anchor-id="going-beyond-the-baseline">Going beyond the baseline</h2>
-<p><strong>Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.</strong></p>
 <section id="diagnostics-and-robustness" class="level3">
 <h3 class="anchored" data-anchor-id="diagnostics-and-robustness">Diagnostics and Robustness</h3>
 <p><strong>Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.</strong></p>
+<p>We wanted to run some initial diagnostics on our model in order to be able to better understand our data. We especially wanted to check multicolinearity. We wanted to get an idea of any correlation between our predictions, as well as find the variance inflation factor for our model.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>bb_team_reduced_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(R <span class="sc">~</span> OBP <span class="sc">+</span> SLG <span class="sc">+</span> K_rate <span class="sc">+</span> BB_to_K <span class="sc">+</span> HR_rate <span class="sc">+</span> SB_success, <span class="at">data =</span> bb_teams_reduced)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>broom<span class="sc">::</span><span class="fu">augment</span>(bb_team_reduced_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>bb_team_reduced_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(R <span class="sc">~</span> OBP <span class="sc">+</span> SLG <span class="sc">+</span> K_rate <span class="sc">+</span> BB_to_K <span class="sc">+</span> HR_rate <span class="sc">+</span> SB_success, <span class="at">data =</span> bb_teams_reduced)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>broom<span class="sc">::</span><span class="fu">augment</span>(bb_team_reduced_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 150 × 13
@@ -2780,11 +2793,19 @@ vertical-align: -.125em;
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>corrplot<span class="sc">::</span><span class="fu">corrplot</span>(<span class="fu">cor</span>(bb_teams_reduced <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">-</span>R) ),</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;color&quot;</span>,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;upper&quot;</span>,</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">addCoef.col =</span> <span class="st">&quot;black&quot;</span>,</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">number.cex =</span> <span class="fl">0.7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>corrplot<span class="sc">::</span><span class="fu">corrplot</span>(<span class="fu">cor</span>(bb_teams_reduced <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">-</span>R) ),</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;color&quot;</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;upper&quot;</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">addCoef.col =</span> <span class="st">&quot;black&quot;</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">number.cex =</span> <span class="fl">0.7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div class="cell-output-display">
 <div>
@@ -2795,14 +2816,53 @@ vertical-align: -.125em;
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">vif</span>(bb_team_reduced_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">vif</span>(bb_team_reduced_fit) <span class="sc">|&gt;</span> </span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code>       OBP        SLG     K_rate    BB_to_K    HR_rate SB_success 
- 14.890961  22.272327   3.278441   7.378326  10.693391   1.079452 </code></pre>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">vif(bb_team_reduced_fit)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">OBP</td>
+<td style="text-align: right;">14.890961</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SLG</td>
+<td style="text-align: right;">22.272327</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">K_rate</td>
+<td style="text-align: right;">3.278441</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BB_to_K</td>
+<td style="text-align: right;">7.378326</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HR_rate</td>
+<td style="text-align: right;">10.693391</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SB_success</td>
+<td style="text-align: right;">1.079452</td>
+</tr>
+</tbody>
+</table>
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(<span class="fu">vif</span>(bb_team_reduced_fit))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
@@ -2815,7 +2875,13 @@ vertical-align: -.125em;
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 9.93215</code></pre>
 </div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>max_vif <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">vif</span>(bb_team_reduced_fit))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>mean_vif <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">vif</span>(bb_team_reduced_fit))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </div>
+<p>As we start, we are seeing a lot of issues with correlation and with vif. Multiple predictors that we have are correlated, which could produce issues with multicolinearity. This is also backed up by checking our vif for this model. Multiple predictors have a vif &gt; 10, with our biggest vif being 22.2723266. In addition to this our mean vif, 9.9321497 is greater than 5. We would want to consider running best subsets to find the best predictors to use for our model that would avoid these issues.</p>
 </section>
 <section id="lasso" class="level3">
 <h3 class="anchored" data-anchor-id="lasso">LASSO</h3>
@@ -2824,11 +2890,19 @@ vertical-align: -.125em;
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>best_subsets_bic <span class="ot">&lt;-</span> <span class="fu">bestglm</span>(bb_teams_reduced, <span class="at">IC =</span> <span class="st">&quot;BIC&quot;</span>, </span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;exhaustive&quot;</span>, <span class="at">TopModels =</span> <span class="dv">5</span>)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>best_subsets_aic <span class="ot">&lt;-</span> <span class="fu">bestglm</span>(bb_teams_reduced, <span class="at">IC =</span> <span class="st">&quot;AIC&quot;</span>, </span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;exhaustive&quot;</span>, <span class="at">TopModels =</span> <span class="dv">5</span>)</span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>best_subsets_aic<span class="sc">$</span>BestModels</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>best_subsets_bic <span class="ot">&lt;-</span> <span class="fu">bestglm</span>(bb_teams_reduced, <span class="at">IC =</span> <span class="st">&quot;BIC&quot;</span>, </span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;exhaustive&quot;</span>, <span class="at">TopModels =</span> <span class="dv">5</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>best_subsets_aic <span class="ot">&lt;-</span> <span class="fu">bestglm</span>(bb_teams_reduced, <span class="at">IC =</span> <span class="st">&quot;AIC&quot;</span>, </span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;exhaustive&quot;</span>, <span class="at">TopModels =</span> <span class="dv">5</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>best_subsets_aic<span class="sc">$</span>BestModels</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>    OBP  SLG K_rate BB_to_K HR_rate SB_success Criterion
@@ -2840,7 +2914,11 @@ vertical-align: -.125em;
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>best_subsets_bic<span class="sc">$</span>BestModels</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>best_subsets_bic<span class="sc">$</span>BestModels</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>    OBP  SLG K_rate BB_to_K HR_rate SB_success Criterion
@@ -2852,6 +2930,7 @@ vertical-align: -.125em;
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>best_subsets <span class="ot">&lt;-</span> <span class="fu">regsubsets</span>(R <span class="sc">~</span> ., <span class="at">data =</span> bb_teams_reduced,</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;exhaustive&quot;</span>, <span class="at">nbest =</span> <span class="dv">10</span>, <span class="at">nvmax =</span> <span class="dv">6</span>)</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2863,6 +2942,19 @@ vertical-align: -.125em;
 <span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="co"># top 10 by adjusted R squared (higher is better)</span></span>
 <span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(models[<span class="fu">order</span>(<span class="sc">-</span>models<span class="sc">$</span>adjr2), ], <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>best_subsets <span class="ot">&lt;-</span> <span class="fu">regsubsets</span>(R <span class="sc">~</span> ., <span class="at">data =</span> bb_teams_reduced,</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;exhaustive&quot;</span>, <span class="at">nbest =</span> <span class="dv">10</span>, <span class="at">nvmax =</span> <span class="dv">6</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">summary</span>(best_subsets)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># table of models, like bestglm&#39;s $BestModels</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>models <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(results<span class="sc">$</span>which[, <span class="sc">-</span><span class="dv">1</span>], <span class="at">adjr2 =</span> results<span class="sc">$</span>adjr2,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="cn">NULL</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co"># top 10 by adjusted R squared (higher is better)</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(models[<span class="fu">order</span>(<span class="sc">-</span>models<span class="sc">$</span>adjr2), ], <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>     OBP  SLG K_rate BB_to_K HR_rate SB_success     adjr2
@@ -2879,6 +2971,7 @@ vertical-align: -.125em;
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Lasso stuff</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>bb_teams_x <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(R <span class="sc">~</span> OBP <span class="sc">+</span> SLG <span class="sc">+</span> K_rate <span class="sc">+</span> BB_to_K <span class="sc">+</span> HR_rate <span class="sc">+</span> </span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  SB_success, <span class="at">data =</span> bb_teams)[, <span class="sc">-</span><span class="dv">1</span>]</span>
@@ -2898,6 +2991,27 @@ vertical-align: -.125em;
 <span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>lasso_cv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Lasso stuff</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>bb_teams_x <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(R <span class="sc">~</span> OBP <span class="sc">+</span> SLG <span class="sc">+</span> K_rate <span class="sc">+</span> BB_to_K <span class="sc">+</span> HR_rate <span class="sc">+</span> </span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  SB_success, <span class="at">data =</span> bb_teams)[, <span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>bb_teams_y <span class="ot">&lt;-</span> bb_teams<span class="sc">$</span>R</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>predictor_sd <span class="ot">&lt;-</span> <span class="fu">apply</span>(bb_teams_x, <span class="dv">2</span>, sd)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">20261210</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>glmnet_fold_id <span class="ot">&lt;-</span> <span class="fu">sample</span>(</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rep</span>(<span class="fu">seq_len</span>(<span class="dv">10</span>), <span class="at">length.out =</span> <span class="fu">nrow</span>(bb_teams))</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>lasso_cv <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> bb_teams_x, <span class="at">y =</span> bb_teams_y,</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="dv">1</span>, <span class="at">standardize =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">type.measure =</span> <span class="st">&quot;mse&quot;</span>,</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">foldid =</span> glmnet_fold_id</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>lasso_cv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -2911,7 +3025,11 @@ min  0.053    78   534.2  96.9       6
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(lasso_cv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(lasso_cv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>           Length Class  Mode     
@@ -2936,9 +3054,15 @@ index       2     -none- numeric  </code></pre>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>bb_team_optimal_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(R <span class="sc">~</span> SLG <span class="sc">+</span> OBP <span class="sc">+</span> SB_success, <span class="at">data =</span> bb_teams)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>bb_teams<span class="sc">$</span>fitted <span class="ot">&lt;-</span> <span class="fu">predict</span>(bb_team_optimal_fit)</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(bb_team_optimal_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>bb_team_optimal_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(R <span class="sc">~</span> SLG <span class="sc">+</span> OBP <span class="sc">+</span> SB_success, <span class="at">data =</span> bb_teams)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>bb_teams<span class="sc">$</span>fitted <span class="ot">&lt;-</span> <span class="fu">predict</span>(bb_team_optimal_fit)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(bb_team_optimal_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -2975,6 +3099,7 @@ Click here to view the AI Code output
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>))</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>bb_teams <span class="ot">&lt;-</span> bb_teams <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">year_f =</span> <span class="fu">factor</span>(yearID))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2997,6 +3122,22 @@ Click here to view the AI Code output
 <span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">&quot;Residual (runs)&quot;</span>, <span class="at">title =</span> <span class="st">&quot;By franchise&quot;</span>)</span>
 <span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>p_season <span class="sc">+</span> p_franchise <span class="sc">+</span> <span class="fu">plot_layout</span>(<span class="at">widths =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">1.3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>ols_aug <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">augment</span>(bb_team_optimal_fit, <span class="at">data =</span> bb_teams)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>p_season <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(ols_aug, <span class="fu">aes</span>(<span class="at">x =</span> year_f, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">color =</span> <span class="st">&quot;grey50&quot;</span>) <span class="sc">+</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;steelblue&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Season&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Residual (runs)&quot;</span>, <span class="at">title =</span> <span class="st">&quot;By season&quot;</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>p_franchise <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(ols_aug, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(franchID, .resid, median), <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">color =</span> <span class="st">&quot;grey50&quot;</span>) <span class="sc">+</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;steelblue&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">&quot;Residual (runs)&quot;</span>, <span class="at">title =</span> <span class="st">&quot;By franchise&quot;</span>)</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>p_season <span class="sc">+</span> p_franchise <span class="sc">+</span> <span class="fu">plot_layout</span>(<span class="at">widths =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">1.3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div class="cell-output-display">
 <div id="fig-ols-resid" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -3014,6 +3155,7 @@ Figure 1: Residuals from the OLS model by season (left) and by franchise (right
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>mixed_fit <span class="ot">&lt;-</span> <span class="fu">lmer</span>(R <span class="sc">~</span> SLG <span class="sc">+</span> OBP <span class="sc">+</span> SB_success <span class="sc">+</span> year_f <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> franchID),</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">data =</span> bb_teams)</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -3029,6 +3171,23 @@ Figure 1: Residuals from the OLS model by season (left) and by franchise (right
 <span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">p-value</span><span class="st">`</span> <span class="ot">=</span> scales<span class="sc">::</span><span class="fu">pvalue</span>(<span class="st">`</span><span class="at">Pr(&gt;|t|)</span><span class="st">`</span>)</span>
 <span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">&quot;lccccc&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>mixed_fit <span class="ot">&lt;-</span> <span class="fu">lmer</span>(R <span class="sc">~</span> SLG <span class="sc">+</span> OBP <span class="sc">+</span> SB_success <span class="sc">+</span> year_f <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> franchID),</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">data =</span> bb_teams)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mixed_fit)<span class="sc">$</span>coefficients <span class="sc">|&gt;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames_to_column</span>(<span class="st">&quot;Term&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">Term =</span> <span class="fu">str_replace</span>(Term, <span class="st">&quot;year_f&quot;</span>, <span class="st">&quot;Season &quot;</span>),</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">Estimate =</span> <span class="fu">round</span>(Estimate, <span class="dv">2</span>),</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Std. Error</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="st">`</span><span class="at">Std. Error</span><span class="st">`</span>, <span class="dv">2</span>),</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">df =</span> <span class="fu">round</span>(df, <span class="dv">0</span>),</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">t value</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="st">`</span><span class="at">t value</span><span class="st">`</span>, <span class="dv">2</span>),</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">p-value</span><span class="st">`</span> <span class="ot">=</span> scales<span class="sc">::</span><span class="fu">pvalue</span>(<span class="st">`</span><span class="at">Pr(&gt;|t|)</span><span class="st">`</span>)</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">&quot;lccccc&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div id="tbl-mixed-fixed" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -3123,6 +3282,7 @@ Table 1: Mixed model fixed effects (the 2021 season is the baseline)
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>vc_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(mixed_fit))</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
@@ -3132,6 +3292,17 @@ Table 1: Mixed model fixed effects (the 2021 season is the baseline)
 <span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Share of variance</span><span class="st">`</span> <span class="ot">=</span> scales<span class="sc">::</span><span class="fu">percent</span>(vc_df<span class="sc">$</span>vcov <span class="sc">/</span> <span class="fu">sum</span>(vc_df<span class="sc">$</span>vcov), <span class="at">accuracy =</span> <span class="fl">0.1</span>)</span>
 <span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
 <span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">&quot;lccc&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>vc_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">VarCorr</span>(mixed_fit))</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Component =</span> <span class="fu">c</span>(<span class="st">&quot;Franchise (random intercept)&quot;</span>, <span class="st">&quot;Residual&quot;</span>),</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variance =</span> <span class="fu">round</span>(vc_df<span class="sc">$</span>vcov, <span class="dv">1</span>),</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Std. Dev. (runs)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(vc_df<span class="sc">$</span>sdcor, <span class="dv">2</span>),</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Share of variance</span><span class="st">`</span> <span class="ot">=</span> scales<span class="sc">::</span><span class="fu">percent</span>(vc_df<span class="sc">$</span>vcov <span class="sc">/</span> <span class="fu">sum</span>(vc_df<span class="sc">$</span>vcov), <span class="at">accuracy =</span> <span class="fl">0.1</span>)</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">&quot;lccc&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div id="tbl-mixed-variance" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -3178,6 +3349,7 @@ Table 2: Variance components. The franchise row’s share of variance is the IC
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>re <span class="ot">&lt;-</span> <span class="fu">ranef</span>(mixed_fit, <span class="at">condVar =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>franchID</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>re_df <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
@@ -3192,6 +3364,22 @@ Table 2: Variance components. The franchise row’s share of variance is the IC
 <span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">height =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
 <span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">&quot;firebrick&quot;</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
 <span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Franchise effect (runs)&quot;</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>re <span class="ot">&lt;-</span> <span class="fu">ranef</span>(mixed_fit, <span class="at">condVar =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>franchID</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>re_df <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">franchID =</span> <span class="fu">rownames</span>(re),</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">effect =</span> re[[<span class="st">&quot;(Intercept)&quot;</span>]],</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">se =</span> <span class="fu">sqrt</span>(<span class="fu">attr</span>(re, <span class="st">&quot;postVar&quot;</span>)[<span class="dv">1</span>, <span class="dv">1</span>, ])</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(re_df, <span class="fu">aes</span>(<span class="at">x =</span> effect, <span class="at">y =</span> <span class="fu">reorder</span>(franchID, effect))) <span class="sc">+</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">color =</span> <span class="st">&quot;grey50&quot;</span>) <span class="sc">+</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbarh</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> effect <span class="sc">-</span> se, <span class="at">xmax =</span> effect <span class="sc">+</span> se),</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">height =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">&quot;grey60&quot;</span>) <span class="sc">+</span></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">&quot;firebrick&quot;</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Franchise effect (runs)&quot;</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div class="cell-output-display">
 <div id="fig-franchise-effects" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -3209,12 +3397,21 @@ Figure 2: Estimated franchise effects: runs above or below what OBP, SLG, SB su
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  re_df <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(effect, <span class="at">n =</span> <span class="dv">5</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Group =</span> <span class="st">&quot;Above expectation&quot;</span>),</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  re_df <span class="sc">|&gt;</span> <span class="fu">slice_min</span>(effect, <span class="at">n =</span> <span class="dv">5</span>) <span class="sc">|&gt;</span> <span class="fu">arrange</span>(effect) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Group =</span> <span class="st">&quot;Below expectation&quot;</span>)</span>
 <span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
 <span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(Group, <span class="at">Franchise =</span> franchID, <span class="st">`</span><span class="at">Effect (runs)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(effect, <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">&quot;llc&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  re_df <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(effect, <span class="at">n =</span> <span class="dv">5</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Group =</span> <span class="st">&quot;Above expectation&quot;</span>),</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  re_df <span class="sc">|&gt;</span> <span class="fu">slice_min</span>(effect, <span class="at">n =</span> <span class="dv">5</span>) <span class="sc">|&gt;</span> <span class="fu">arrange</span>(effect) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Group =</span> <span class="st">&quot;Below expectation&quot;</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(Group, <span class="at">Franchise =</span> franchID, <span class="st">`</span><span class="at">Effect (runs)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(effect, <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">&quot;llc&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div id="tbl-franchise-extremes" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -3292,6 +3489,7 @@ Table 3: Five franchises furthest above and below expectation
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>rmse <span class="ot">&lt;-</span> <span class="cf">function</span>(a, p) <span class="fu">sqrt</span>(<span class="fu">mean</span>((a <span class="sc">-</span> p)<span class="sc">^</span><span class="dv">2</span>))</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>cv_results <span class="ot">&lt;-</span> <span class="fu">map_dfr</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, \(k) {</span>
@@ -3322,6 +3520,38 @@ Table 3: Five franchises furthest above and below expectation
 <span id="cb33-28"><a href="#cb33-28" aria-hidden="true" tabindex="-1"></a>         <span class="fu">across</span>(<span class="fu">c</span>(<span class="st">`</span><span class="at">Mean RMSE</span><span class="st">`</span>, <span class="st">`</span><span class="at">SD across folds</span><span class="st">`</span>), \(x) <span class="fu">round</span>(x, <span class="dv">2</span>)))</span>
 <span id="cb33-29"><a href="#cb33-29" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb33-30"><a href="#cb33-30" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(cv_summary, <span class="at">align =</span> <span class="st">&quot;lccc&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>rmse <span class="ot">&lt;-</span> <span class="cf">function</span>(a, p) <span class="fu">sqrt</span>(<span class="fu">mean</span>((a <span class="sc">-</span> p)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>cv_results <span class="ot">&lt;-</span> <span class="fu">map_dfr</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, \(k) {</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  train <span class="ot">&lt;-</span> bb_teams[glmnet_fold_id <span class="sc">!=</span> k, ]</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  test  <span class="ot">&lt;-</span> bb_teams[glmnet_fold_id <span class="sc">==</span> k, ]</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  m_ols   <span class="ot">&lt;-</span> <span class="fu">lm</span>(R <span class="sc">~</span> SLG <span class="sc">+</span> OBP <span class="sc">+</span> SB_success, <span class="at">data =</span> train)</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  m_ols_y <span class="ot">&lt;-</span> <span class="fu">lm</span>(R <span class="sc">~</span> SLG <span class="sc">+</span> OBP <span class="sc">+</span> SB_success <span class="sc">+</span> year_f, <span class="at">data =</span> train)</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  m_mix   <span class="ot">&lt;-</span> <span class="fu">lmer</span>(R <span class="sc">~</span> SLG <span class="sc">+</span> OBP <span class="sc">+</span> SB_success <span class="sc">+</span> year_f <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> franchID),</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>                  <span class="at">data =</span> train)</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">fold     =</span> k,</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>         <span class="at">ols      =</span> <span class="fu">rmse</span>(test<span class="sc">$</span>R, <span class="fu">predict</span>(m_ols, test)),</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>         <span class="at">ols_year =</span> <span class="fu">rmse</span>(test<span class="sc">$</span>R, <span class="fu">predict</span>(m_ols_y, test)),</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>         <span class="at">mixed    =</span> <span class="fu">rmse</span>(test<span class="sc">$</span>R, <span class="fu">predict</span>(m_mix, test)))</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>model_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">ols =</span> <span class="st">&quot;OLS&quot;</span>, <span class="at">ols_year =</span> <span class="st">&quot;OLS + season&quot;</span>, <span class="at">mixed =</span> <span class="st">&quot;Mixed (season + franchise)&quot;</span>)</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>cv_long <span class="ot">&lt;-</span> cv_results <span class="sc">|&gt;</span></span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>fold, <span class="at">names_to =</span> <span class="st">&quot;model&quot;</span>, <span class="at">values_to =</span> <span class="st">&quot;rmse&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">model =</span> <span class="fu">factor</span>(model_labels[model], <span class="at">levels =</span> model_labels))</span>
+<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a>cv_summary <span class="ot">&lt;-</span> cv_long <span class="sc">|&gt;</span></span>
+<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">Model =</span> model) <span class="sc">|&gt;</span></span>
+<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="st">`</span><span class="at">Mean RMSE</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(rmse), <span class="st">`</span><span class="at">SD across folds</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sd</span>(rmse), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Change vs. OLS</span><span class="st">`</span> <span class="ot">=</span> scales<span class="sc">::</span><span class="fu">percent</span>(<span class="st">`</span><span class="at">Mean RMSE</span><span class="st">`</span> <span class="sc">/</span> <span class="st">`</span><span class="at">Mean RMSE</span><span class="st">`</span>[<span class="dv">1</span>] <span class="sc">-</span> <span class="dv">1</span>, <span class="at">accuracy =</span> <span class="fl">0.1</span>),</span>
+<span id="cb23-28"><a href="#cb23-28" aria-hidden="true" tabindex="-1"></a>         <span class="fu">across</span>(<span class="fu">c</span>(<span class="st">`</span><span class="at">Mean RMSE</span><span class="st">`</span>, <span class="st">`</span><span class="at">SD across folds</span><span class="st">`</span>), \(x) <span class="fu">round</span>(x, <span class="dv">2</span>)))</span>
+<span id="cb23-29"><a href="#cb23-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-30"><a href="#cb23-30" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(cv_summary, <span class="at">align =</span> <span class="st">&quot;lccc&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div id="tbl-cv" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -3374,11 +3604,19 @@ Table 4: 10-fold cross-validated RMSE (runs) for each model
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cv_long, <span class="fu">aes</span>(<span class="at">x =</span> model, <span class="at">y =</span> rmse)) <span class="sc">+</span></span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">group =</span> fold), <span class="at">color =</span> <span class="st">&quot;grey75&quot;</span>) <span class="sc">+</span></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">&quot;steelblue&quot;</span>, <span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
 <span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">&quot;point&quot;</span>, <span class="at">color =</span> <span class="st">&quot;firebrick&quot;</span>, <span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
 <span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">&quot;Held-out RMSE (runs)&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cv_long, <span class="fu">aes</span>(<span class="at">x =</span> model, <span class="at">y =</span> rmse)) <span class="sc">+</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">group =</span> fold), <span class="at">color =</span> <span class="st">&quot;grey75&quot;</span>) <span class="sc">+</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">&quot;steelblue&quot;</span>, <span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">&quot;point&quot;</span>, <span class="at">color =</span> <span class="st">&quot;firebrick&quot;</span>, <span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">&quot;Held-out RMSE (runs)&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div class="cell-output-display">
 <div id="fig-cv" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -3393,9 +3631,13 @@ Figure 3: RMSE in each of the 10 folds (grey lines connect the same fold). Red 
 </div>
 </div>
 </div>
-</details>
+<section id="summary" class="level3">
+<h3 class="anchored" data-anchor-id="summary">Summary</h3>
+<p>Running this code with AI helped us understand that while our optimal model was helpful in trying to model Runs during our 5 seasons that we had selected (2021 - 2025), It did not include any possible variation that could be modeled by each individual season, or by each individual team. The AI ran some modeling to be able to split each individually and ran a mixed-effects model to be able to seperate the effect of each team. It also ran K-fold Cross validation to determine if the RMSE was better for our OLS, OLS + season, and our Mixed-effect model (Season + franchise), however it looks like the mean RMSE for each of these models was about the same, and it looks like the model did not improve too much with a mixed-effects model.</p>
+</section></details>
 <p>Details are in the <a href="./ai-use.html">AI-use record</a>.</p>
 </section>
+
 <section id="what-this-means" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-means">What this means</h2>
 <p><strong>Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.</strong></p>
@@ -3422,6 +3664,7 @@ Click to expand the appendix
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>bb_teams_optimal <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">augment</span>(bb_team_optimal_fit)</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -3445,6 +3688,31 @@ Click to expand the appendix
 <span id="cb35-21"><a href="#cb35-21" aria-hidden="true" tabindex="-1"></a><span class="at">title =</span> <span class="st">&quot;Fitted vs. Residuals&quot;</span>)</span>
 <span id="cb35-22"><a href="#cb35-22" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb35-23"><a href="#cb35-23" aria-hidden="true" tabindex="-1"></a>Linearity <span class="sc">+</span> Equal_var</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>bb_teams_optimal <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">augment</span>(bb_team_optimal_fit)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Graphing our data</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>Linearity <span class="ot">&lt;-</span> bb_teams_optimal <span class="sc">|&gt;</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> R)) <span class="sc">+</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">slope =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">&quot;dodgerblue&quot;</span>, </span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Fitted Values&quot;</span>,</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="at">y =</span> <span class="st">&quot;Observed&quot;</span>,</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a><span class="at">title =</span> <span class="st">&quot;Fitted vs. Observed Values&quot;</span>)</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>Equal_var <span class="ot">&lt;-</span> bb_teams_optimal <span class="sc">|&gt;</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Fitted Values&quot;</span>,</span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a><span class="at">y =</span> <span class="st">&quot;Residuals&quot;</span>,</span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a><span class="at">title =</span> <span class="st">&quot;Fitted vs. Residuals&quot;</span>)</span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>Linearity <span class="sc">+</span> Equal_var</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div class="cell-output-display">
 <div>
@@ -3455,7 +3723,11 @@ Click to expand the appendix
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(<span class="fu">resid</span>(bb_team_optimal_fit)) ; <span class="fu">qqline</span>(<span class="fu">resid</span>(bb_team_optimal_fit), <span class="at">col =</span> <span class="st">&quot;#2f5f8f&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(<span class="fu">resid</span>(bb_team_optimal_fit)) ; <span class="fu">qqline</span>(<span class="fu">resid</span>(bb_team_optimal_fit), <span class="at">col =</span> <span class="st">&quot;#2f5f8f&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div class="cell-output-display">
 <div>
@@ -3471,6 +3743,7 @@ Click to expand the appendix
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>optimal_bb_teams <span class="ot">&lt;-</span> bb_teams_reduced <span class="sc">|&gt;</span> </span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">c</span>(R, SLG, OBP, SB_success)) </span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -3479,6 +3752,16 @@ Click to expand the appendix
 <span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;upper&quot;</span>,</span>
 <span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">addCoef.col =</span> <span class="st">&quot;black&quot;</span>,</span>
 <span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">number.cex =</span> <span class="fl">0.7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>optimal_bb_teams <span class="ot">&lt;-</span> bb_teams_reduced <span class="sc">|&gt;</span> </span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">c</span>(R, SLG, OBP, SB_success)) </span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>corrplot<span class="sc">::</span><span class="fu">corrplot</span>(<span class="fu">cor</span>(optimal_bb_teams <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">-</span>R) ),</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;color&quot;</span>,</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;upper&quot;</span>,</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">addCoef.col =</span> <span class="st">&quot;black&quot;</span>,</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">number.cex =</span> <span class="fl">0.7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
 <div class="cell-output-display">
 <div>
@@ -3489,25 +3772,85 @@ Click to expand the appendix
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">vif</span>(bb_team_optimal_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">vif</span>(bb_team_optimal_fit) <span class="sc">|&gt;</span> </span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code>       SLG        OBP SB_success 
-  3.259111   3.233312   1.036175 </code></pre>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">vif(bb_team_optimal_fit)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">SLG</td>
+<td style="text-align: right;">3.259110</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">OBP</td>
+<td style="text-align: right;">3.233312</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SB_success</td>
+<td style="text-align: right;">1.036175</td>
+</tr>
+</tbody>
+</table>
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(<span class="fu">vif</span>(bb_team_optimal_fit))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(<span class="fu">vif</span>(bb_team_optimal_fit)) <span class="sc">|&gt;</span> </span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 3.259111</code></pre>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">max(vif(bb_team_optimal_fit))</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">3.25911</td>
+</tr>
+</tbody>
+</table>
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
+<<<<<<< HEAD
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">vif</span>(bb_team_optimal_fit))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+=======
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">vif</span>(bb_team_optimal_fit)) <span class="sc">|&gt;</span> </span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+>>>>>>> 308ce2deb3a25855e5dd6152d872ccc9f4a2ab6c
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 2.509532</code></pre>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">mean(vif(bb_team_optimal_fit))</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2.509533</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </section></details>
