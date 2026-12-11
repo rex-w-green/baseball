@@ -56,12 +56,10 @@ bb_teams_reduced <- bb_teams[, c("OBP", "SLG", "K_rate",
 
 bb_team_fit <- lm(R ~ SLG + OBP + K_rate, data = bb_teams)
 bb_teams$fitted <- predict(bb_team_fit)
-
-broom::tidy(bb_team_fit)
-broom::glance(bb_team_fit)
 ```
 
 ```{r}
+#| include: false
 g1 <- bb_teams_reduced |> 
   ggplot(aes(x = OBP, y = R)) +
   geom_point() +
@@ -120,7 +118,6 @@ We wanted to run some initial diagnostics on our model in order to be able to be
 ```{r}
 bb_team_reduced_fit <- lm(R ~ OBP + SLG + K_rate + BB_to_K + HR_rate + SB_success, data = bb_teams_reduced)
 
-broom::augment(bb_team_reduced_fit)
 
 corrplot::corrplot(cor(bb_teams_reduced |> select(-R) ),
   method = "color",
