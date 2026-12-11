@@ -2660,13 +2660,11 @@ vertical-align: -.125em;
 <p><strong>Narrative word count:</strong> Replace with a number from 750 to 1,000.</p>
 <section id="the-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-question">The question</h2>
-<p><strong>In one or two short paragraphs, introduce the setting, audience, focused research question, data source, observational unit, response, important predictors, and one important data limitation. Lead with what makes the question worth answering.</strong></p>
 <p>Baseball has long been known as America’s favorite pastime. Fans around the country and even the globe are hoping that their team can make it all the way and become world series champions and that all starts in the offseason in team construction. Building a team is all about maximizing two outcomes; runs scored and runs prevented. In this analysis we will be focusing on maximizing the first aspect of team construction, runs scored.</p>
 <p>We will be pulling our data from the Lahman data set that provides us with basic statistics for each team’s season. A few examples are total at bats, number of hits, runs scored for every team throughout the history of baseball up to 2025. With our response variable being runs scored in a season we are interested in what predictors have the greatest effects on runs scored so we can build a team that best maximizes those positive predictors and minimizes the negative ones. The data set stretches from the start of professional baseball in 1871 till the 2025 season. In order to focus on what predictors are more influential on our response right now we will limit our scope from the 2021 to 2025 seasons. With measuring each team in this time period we have a total of 150 observations in our data set. Our biggest limitation in our data set is the lack of advanced statistics that the data set provides that could possibly help us more accurately predict our response.</p>
 </section>
 <section id="what-the-baseline-shows" class="level2">
 <h2 class="anchored" data-anchor-id="what-the-baseline-shows">What the baseline shows</h2>
-<p><strong>Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.</strong></p>
 <p>While we can’t fully solve our limitation of lack of advanced statistics we can combine some of our predictors in the data set to create a few that could be helpful in our analysis. Our predictors for this analysis are; on base percentage (OBP), slugging percentage (SLG), strikeout rate (K_rate), walk to strikeout rate (BB_to_K_rate), and stolen base success rate (SB_success). See appendix for descriptions of predictors. Once again with our focus being runs scored all these variables apply to the offense. The reason we chose these 6 predictors is due to wanting to avoid too much multicollinearity by including too many predictors that are closely related to one another. Overall we feel that these predictors could have a strong relationship with our response of scoring runs.</p>
 <p>Below are shown the scatterplots for each of our 6 predictors compared to our response variable to be able to visually map our predictors.</p>
 <div class="cell">
@@ -2698,7 +2696,6 @@ vertical-align: -.125em;
 <h2 class="anchored" data-anchor-id="going-beyond-the-baseline">Going beyond the baseline</h2>
 <section id="diagnostics-and-robustness" class="level3">
 <h3 class="anchored" data-anchor-id="diagnostics-and-robustness">Diagnostics and Robustness</h3>
-<p><strong>Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.</strong></p>
 <p>We wanted to run some initial diagnostics on our model in order to be able to better understand our data. We especially wanted to check multicollinearity. We wanted to get an idea of any correlation between our predictions, as well as find the variance inflation factor for our model.</p>
 <div class="cell">
 <details class="code-fold">
@@ -3439,10 +3436,9 @@ Figure 3: RMSE in each of the 10 folds (grey lines connect the same fold). Red 
 <section id="data-and-code" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-code">Data and code</h2>
 <ul>
-<li><strong>Data:</strong> Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.</li>
+<li><strong>Data:</strong> <a href="https://sabr.org/lahman-database/">Lahman Baseball</a></li>
 <li><strong>Repository:</strong> <a href="https://github.com/rex-w-green/baseball">GitHub Repository</a></li>
 <li><a href="./ai-use.html">AI-use record</a></li>
-<li><strong>Other sources:</strong> Cite package documentation, articles, code, and other sources that materially informed the work.</li>
 </ul>
 </section>
 <section id="appendix" class="level2">
