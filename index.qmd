@@ -95,7 +95,7 @@ g5 + g6
 
 **Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
 
-We wanted to run some initial diagnostics on our model in order to be able to better understand our data. We especially wanted to check multicolinearity. We wanted to get an idea of any correlation between our predictions, as well as find the variance inflation factor for our model. 
+We wanted to run some initial diagnostics on our model in order to be able to better understand our data. We especially wanted to check multicollinearity. We wanted to get an idea of any correlation between our predictions, as well as find the variance inflation factor for our model. 
 
 ```{r}
 bb_team_reduced_fit <- lm(R ~ OBP + SLG + K_rate + BB_to_K + HR_rate + SB_success, data = bb_teams_reduced)
@@ -117,7 +117,7 @@ max_vif <- max(vif(bb_team_reduced_fit))
 mean_vif <- mean(vif(bb_team_reduced_fit))
 ```
 
-As we start, we are seeing a lot of issues with correlation and with vif. Multiple predictors that we have are correlated, which could produce issues with multicolinearity. This is also backed up by checking our vif for this model. Multiple predictors have a vif > 10, with our biggest vif being `r max_vif`. In addition to this our mean vif, `r mean_vif` is greater than 5. We would want to consider running best subsets to find the best predictors to use for our model that would avoid these issues.
+As we start, we are seeing a lot of issues with correlation and with vif. Multiple predictors that we have are correlated, which could produce issues with multicollinearity. This is also backed up by checking our VIF for this model. Multiple predictors have a VIF > 10, with our biggest VIF being `r max_vif`. In addition to this our mean VIF, `r mean_vif` is greater than 5. We would want to consider running best subsets to find the best predictors to use for our model that would avoid these issues.
 
 ### LASSO
 
@@ -126,7 +126,6 @@ LASSO is a shrinkage method that deliberately introduces a small amount of bias 
 Best subsets is a search algorithm that starts with all possible predictors and then goes through every possible model to help us find the most optimal model. We decided to use this instead of LASSO due to wanting to focus more on the relationship of the predictors than out of sample prediction that LASSO would have helped us with. Overall both would have helped us with our multicollinearity problem, but beyond that we wanted to focus on that relationship between predictors and response.
 
 ```{r}
-
 best_subsets_bic <- bestglm(bb_teams_reduced, IC = "BIC", 
   method = "exhaustive", TopModels = 5)
 best_subsets_aic <- bestglm(bb_teams_reduced, IC = "AIC", 
@@ -165,7 +164,6 @@ lasso_cv <- cv.glmnet(
 )
 
 lasso_cv
-summary(lasso_cv)
 ```
 
 ## Optimal model
