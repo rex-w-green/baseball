@@ -1,12 +1,12 @@
 ---
 title: "Predicting Runs Scored in the MLB With Team Statistics"
-subtitle: "An Epic Stats Linear Model Project"
-author: "Barrett H, Crawford S, Green R"
+subtitle: "More Value for the Front Office's Dollar"
+author: "Hayden Barrett, Spencer Crawford, Rex Green"
 date: last-modified
-description: "test"
+description: ""
 ---
 
-**Narrative word count:** Replace with a number from 750 to 1,000. Checking for render.
+**Narrative word count:** Replace with a number from 750 to 1,000.
 
 ## The question
 
@@ -57,6 +57,8 @@ bb_teams_reduced <- bb_teams[, c("OBP", "SLG", "K_rate",
 bb_team_fit <- lm(R ~ SLG + OBP + K_rate, data = bb_teams)
 bb_teams$fitted <- predict(bb_team_fit)
 
+broom::tidy(bb_team_fit)
+broom::glance(bb_team_fit)
 ```
 
 ```{r}
@@ -95,7 +97,7 @@ g5 + g6
 
 **Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
 
-We wanted to run some initial diagnostics on our model in order to be able to better understand our data. We especially wanted to check multicolinearity. We wanted to get an idea of any correlation between our predictions, as well as find the variance inflation factor for our model. 
+We wanted to run some initial diagnostics on our model in order to be able to better understand our data. We especially wanted to check multicollinearity. We wanted to get an idea of any correlation between our predictions, as well as find the variance inflation factor for our model. 
 
 ```{r}
 bb_team_reduced_fit <- lm(R ~ OBP + SLG + K_rate + BB_to_K + HR_rate + SB_success, data = bb_teams_reduced)
@@ -117,20 +119,17 @@ max_vif <- max(vif(bb_team_reduced_fit))
 mean_vif <- mean(vif(bb_team_reduced_fit))
 ```
 
-As we start, we are seeing a lot of issues with correlation and with vif. Multiple predictors that we have are correlated, which could produce issues with multicolinearity. This is also backed up by checking our vif for this model. Multiple predictors have a vif > 10, with our biggest vif being `r max_vif`. In addition to this our mean vif, `r mean_vif` is greater than 5. We would want to consider running best subsets to find the best predictors to use for our model that would avoid these issues.
+As we start, we are seeing a lot of issues with correlation and with vif. Multiple predictors that we have are correlated, which could produce issues with multicollinearity. This is also backed up by checking our VIF for this model. Multiple predictors have a VIF > 10, with our biggest VIF being `r max_vif`. In addition to this our mean VIF, `r mean_vif` is greater than 5. We would want to consider running best subsets to find the best predictors to use for our model that would avoid these issues.
 
-### LASSO
-
-LASSO is a shrinkage method that deliberately introduces a small amount of bias to the model in exchange for a small reduction in variance. It has the additional advantages of being able to shrink coefficients all the way to 0, it functions as a variable selection method, and it reduces the variance in the predictors.
+### Model Selection Metrics
 
 Best subsets is a search algorithm that starts with all possible predictors and then goes through every possible model to help us find the most optimal model. We decided to use this instead of LASSO due to wanting to focus more on the relationship of the predictors than out of sample prediction that LASSO would have helped us with. Overall both would have helped us with our multicollinearity problem, but beyond that we wanted to focus on that relationship between predictors and response.
 
 ```{r}
-
 best_subsets_bic <- bestglm(bb_teams_reduced, IC = "BIC", 
-  method = "exhaustive", TopModels = 5)
+  method = "exhaustive", TopModels = 3)
 best_subsets_aic <- bestglm(bb_teams_reduced, IC = "AIC", 
-  method = "exhaustive", TopModels = 5)
+  method = "exhaustive", TopModels = 3)
 best_subsets_aic$BestModels
 best_subsets_bic$BestModels
 
@@ -143,29 +142,8 @@ results <- summary(best_subsets)
 models <- data.frame(results$which[, -1], adjr2 = results$adjr2,
   row.names = NULL)
 
-# top 10 by adjusted R squared (higher is better)
-head(models[order(-models$adjr2), ], 10)
-
-#Lasso stuff
-bb_teams_x <- model.matrix(R ~ OBP + SLG + K_rate + BB_to_K + HR_rate + 
-  SB_success, data = bb_teams)[, -1]
-bb_teams_y <- bb_teams$R
-predictor_sd <- apply(bb_teams_x, 2, sd)
-
-set.seed(20261210)
-glmnet_fold_id <- sample(
-  rep(seq_len(10), length.out = nrow(bb_teams))
-)
-
-lasso_cv <- cv.glmnet(
-  x = bb_teams_x, y = bb_teams_y,
-  alpha = 1, standardize = TRUE,
-  type.measure = "mse",
-  foldid = glmnet_fold_id
-)
-
-lasso_cv
-summary(lasso_cv)
+# top 3 by adjusted R squared (higher is better)
+head(models[order(-models$adjr2), ], 3)
 ```
 
 ## Optimal model
@@ -291,6 +269,10 @@ bind_rows(
 ```{r}
 #| label: tbl-cv
 #| tbl-cap: "10-fold cross-validated RMSE (runs) for each model"
+set.seed(20261210)
+glmnet_fold_id <- sample(
+  rep(seq_len(10), length.out = nrow(bb_teams))
+)
 
 rmse <- function(a, p) sqrt(mean((a - p)^2))
 
