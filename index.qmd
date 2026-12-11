@@ -20,7 +20,7 @@ We will be pulling our data from the Lahman data set that provides us with basic
 
 **Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.**
 
-While we can't fully solve our limitation of lack of advanced statistics we can combine some of our predictors in the data set to create a few that could be helpful in our analysis. The first is on base percentage (OBP) which is simply every time a team gets a hit, takes a walk, or gets hit by a pitcher divided by its total number of at bats (which is at bats, walks, hit by pitches, and sacrifice flys combined). Next is slugging percentage (SLG), being made up of singles plus doubles multiplied by 2, triples multiplied by 3, and homeruns multiplied by 4 all being divided at bats. Then we included strike out rate (K_rate) which was just the total amount of strike outs divided by at bats. Walk to strikeout rate (BB_to_K rate) follows and walks divided by strike outs. Next we have homerun rate (HR_rate) which is the amount of home runs a team hit divided by their number of at bats. Lastly was stolen base success rate (SB_success) which was the amount of stolen bases divided by both stolen bases and caught stealings. Once again with our focus being runs scored all these variables apply to the offense. The reason we chose these 6 predictors is due to wanting to avoid too much multicollinearity by including too many predictors that are closely related to one another. Overall we feel that these predictors could have a strong relationship with our response of scoring runs.
+While we can't fully solve our limitation of lack of advanced statistics we can combine some of our predictors in the data set to create a few that could be helpful in our analysis. Our predictors for this analysis are; on base percentage (OBP), slugging percentage (SLG), strikeout rate (K_rate), walk to strikeout rate (BB_to_K_rate), and stolen base success rate (SB_success). See appendix for descriptions of predictors. Once again with our focus being runs scored all these variables apply to the offense. The reason we chose these 6 predictors is due to wanting to avoid too much multicollinearity by including too many predictors that are closely related to one another. Overall we feel that these predictors could have a strong relationship with our response of scoring runs.
 
 ```{r}
 #| include: false
@@ -344,6 +344,14 @@ The appendix includes additional diagnostic information on our optimal model:
 <details>
 
 <summary>Click to expand the appendix</summary>
+
+### Predictors Explanations
+OBP: On base percentage (OBP) is simply every time a team gets a hit, takes a walk, or gets hit by a pitcher divided by its total number of at bats (which is at bats, walks, hit by pitches, and sacrifice flys combined)
+SLG: Slugging percentage (SLG) is made up of singles plus doubles multiplied by 2, triples multiplied by 3, and homeruns multiplied by 4 all being divided at bats
+K_rate: strike out rate (K_rate) is the total amount of strike outs divided by at bats
+BB_to_K_rate: Walk to strikeout rate (BB_to_K rate) is walks divided by strike outs
+HR_rate: Homerun rate (HR_rate) which is the amount of home runs a team hit divided by their number of at bats
+SB_success: Stolen base success rate (SB_success) which was the amount of stolen bases divided by both stolen bases and caught stealings
 
 ### LINE assumptions
 
