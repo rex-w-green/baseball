@@ -90,7 +90,7 @@ mean(vif(bb_team_reduced_fit))
 ### LASSO
 LASSO is a shrinkage method that deliberately introduces a small amount of bias to the model in exchange for a small reduction in variance. It has the additional advantages of being able to shrink coefficients all the way to 0, it functions as a variable selection method, and it reduces the variance in the predictors.
 
-
+Best subsets is a search algorithm that starts with all possible predictors and then goes through every possible model to help us find the most optimal model. We decided to use this instead of LASSO due to wanting to focus more on the relationship of the predictors than out of sample prediction that LASSO would have helped us with. Overall both would have helped us with our multicollinearity problem, but beyond that we wanted to focus on that relationship between predictors and response.
 
 ```{r}
 
@@ -144,6 +144,7 @@ bb_teams$fitted <- predict(bb_team_optimal_fit)
 summary(bb_team_optimal_fit)
 ```
 
+Using bestsubsets we tested all possible models using our six predictors using criterions of AIC, BIC, and adjusted R^2. We wanted to minimize the amount of predictors specifically because we are concerned with high multicollinearity in our model. With a lot of the top adjusted R^2 being very close to each other, and the best for BIC and the 5th best AIC with only three predictors, we decided the model above to be the best. With the model above we solved our original multicollinearity problem with a max VIF below 10 and the average VIF below 5. See appendix for VIF and LINE assumptions
 
 
 
