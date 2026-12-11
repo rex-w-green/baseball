@@ -6,7 +6,7 @@ date: last-modified
 description: ""
 ---
 
-**Narrative word count:** Replace with a number from 750 to 1,000.
+**Narrative word count:** 1175
 
 ## The question
 
@@ -90,6 +90,9 @@ g6 <- bb_teams_reduced |>
 
 Below are shown the scatterplots for each of our 6 predictors compared to our response variable to be able to visually map our predictors. 
 
+<details>
+<summary> Click to view Scatterplots </summary>
+
 ```{r plots}
 #| fig-width: 10
 #| fig-height: 3.5
@@ -98,6 +101,7 @@ g1 + g2 + g3
 g4 + g5 + g6
 ```
 
+</details>
 
 ## Going beyond the baseline
 
@@ -135,8 +139,8 @@ best_subsets_bic <- bestglm(bb_teams_reduced, IC = "BIC",
   method = "exhaustive", TopModels = 3)
 best_subsets_aic <- bestglm(bb_teams_reduced, IC = "AIC", 
   method = "exhaustive", TopModels = 3)
-knitr::kable(best_subsets_aic$BestModels)
-knitr::kable(best_subsets_bic$BestModels)
+best_subsets_aic$BestModels
+best_subsets_bic$BestModels
 
 best_subsets <- regsubsets(R ~ ., data = bb_teams_reduced,
   method = "exhaustive", nbest = 10, nvmax = 6)
@@ -148,7 +152,7 @@ models <- data.frame(results$which[, -1], adjr2 = results$adjr2,
   row.names = NULL)
 
 # top 3 by adjusted R squared (higher is better)
-knitr::kable(head(models[order(-models$adjr2), ], 3))
+head(models[order(-models$adjr2), ], 3)
 ```
 
 ## Optimal model
@@ -156,13 +160,7 @@ knitr::kable(head(models[order(-models$adjr2), ], 3))
 ```{r}
 bb_team_optimal_fit <- lm(R ~ SLG + OBP + SB_success, data = bb_teams)
 bb_teams$fitted <- predict(bb_team_optimal_fit)
-
-knitr::kable(
-  summary(bb_team_optimal_fit)$coefficients,
-  digits = 4,
-  col.names = c("Estimate", "Std. Error", "t value", "Pr(>|t|)"),
-  caption = "Regression Summary"
-)
+summary(bb_team_optimal_fit)
 ```
 
 Using bestsubsets we tested all possible models using our six predictors using criterions of AIC, BIC, and adjusted R\^2. We wanted to minimize the amount of predictors specifically because we are concerned with high multicollinearity in our model. With a lot of the top adjusted R\^2 being very close to each other, and the best for BIC and the 5th best AIC with only three predictors, we decided the model above to be the best. With the model above we solved our original multicollinearity problem with a max VIF below 10 and the average VIF below 5. See appendix for VIF and LINE assumptions.
@@ -339,13 +337,14 @@ Details are in the [AI-use record](ai-use.qmd).
 
 ## What this means
 
-**Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.**
+In our optimal model we can see that all three of our predictors (SLG, OBP, SB_success) fell below our alpha of .05 indicating that they are in fact significant. A high adjusted R squared of .9044 also points towards our three predictors explaining most of our response of runs scored in a season. Our OBP had an coefficient of 2376.59 indicating that holding all other predictors constant for every .010 increase in on base percentage for a team the amount of runs scored in a season should increases by 23.8. In a similar light, with a coefficient of 1706.98, that holding all other predictors constant as we increase a team's slugging percentage by .010 we would expect their runs scored per season to increase by 17.1 runs. SB_success also had a positive coefficient though not as high as the previous two with a coefficient of 115.16. Holding all other predictors constant for every one percent increase in stolen base success rate we would expect that runs would increase by 1.15 runs. With this we would predict that a team focused on building around maximizing both SLG and OBP would be very successful in the amount of runs scored. While an equal increase in both OBP and SLG would have OBP leading towards more runs scored it's important to keep in mind that an increase in OBP could be more costly then that same increase in SLG. The next step in this analysis would be calculating the cost for each individual predictor to see how the best team could be created with their budget. Overall we would recommend that a team maximize all three predictors with a special emphasis on SLG and OBP to maximize runs.
 
 ## Data and code
 
-- **Data:** [Lahman Baseball](https://sabr.org/lahman-database/)
+- **Data:** Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.
 - **Repository:** [GitHub Repository](https://github.com/rex-w-green/baseball)
 - [AI-use record](ai-use.qmd)
+- **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
 
 ## Appendix {#appendix}
 
@@ -356,13 +355,13 @@ The appendix includes additional diagnostic information on our optimal model:
 <summary>Click to expand the appendix</summary>
 
 ### Predictors Explanations
-OBP: On base percentage (OBP) is simply every time a team gets a hit, takes a walk, or gets hit by a pitcher divided by its total number of at bats (which is at bats, walks, hit by pitches, and sacrifice flys combined)
-SLG: Slugging percentage (SLG) is made up of singles plus doubles multiplied by 2, triples multiplied by 3, and homeruns multiplied by 4 all being divided at bats
+OBP: On base percentage (OBP) is simply every time a team gets a hit, takes a walk, or gets hit by a pitcher divided by its total number of at bats (which is at bats, walks, hit by pitches, and sacrifice flys combined). Usually measured in 3 decimal places ie .400
+SLG: Slugging percentage (SLG) is made up of singles plus doubles multiplied by 2, triples multiplied by 3, and homeruns multiplied by 4 all being divided at bats. Usually measured in 3 decimal places ie .500
 K_rate: strike out rate (K_rate) is the total amount of strike outs divided by at bats
 BB_to_K_rate: Walk to strikeout rate (BB_to_K rate) is walks divided by strike outs
 HR_rate: Homerun rate (HR_rate) which is the amount of home runs a team hit divided by their number of at bats
 SB_success: Stolen base success rate (SB_success) which was the amount of stolen bases divided by both stolen bases and caught stealings
- 
+
 ### LINE assumptions
 
 This model follows assumptions that should be made in order to run linear regression as follows
