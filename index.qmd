@@ -94,9 +94,6 @@ g6 <- bb_teams_reduced |>
 
 Below are shown the scatterplots for each of our 6 predictors compared to our response variable to be able to visually map our predictors. 
 
-<details>
-<summary> Click to view Scatterplots </summary>
-
 ```{r plots}
 #| fig-width: 10
 #| fig-height: 3.5
@@ -105,7 +102,6 @@ g1 + g2 + g3
 g4 + g5 + g6
 ```
 
-</details>
 
 ## Going beyond the baseline
 
@@ -373,7 +369,7 @@ K_rate: strike out rate (K_rate) is the total amount of strike outs divided by a
 BB_to_K_rate: Walk to strikeout rate (BB_to_K rate) is walks divided by strike outs
 HR_rate: Homerun rate (HR_rate) which is the amount of home runs a team hit divided by their number of at bats
 SB_success: Stolen base success rate (SB_success) which was the amount of stolen bases divided by both stolen bases and caught stealings
-
+ 
 ### LINE assumptions
 
 This model follows assumptions that should be made in order to run linear regression as follows
