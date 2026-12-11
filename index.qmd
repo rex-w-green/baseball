@@ -90,9 +90,10 @@ mean_vif <- mean(vif(bb_team_reduced_fit))
 As we start, we are seeing a lot of issues with correlation and with vif. Multiple predictors that we have are correlated, which could produce issues with multicolinearity. This is also backed up by checking our vif for this model. Multiple predictors have a vif > 10, with our biggest vif being `r max_vif`. In addition to this our mean vif, `r mean_vif` is greater than 5. We would want to consider running best subsets to find the best predictors to use for our model that would avoid these issues.
 
 ### LASSO
+
 LASSO is a shrinkage method that deliberately introduces a small amount of bias to the model in exchange for a small reduction in variance. It has the additional advantages of being able to shrink coefficients all the way to 0, it functions as a variable selection method, and it reduces the variance in the predictors.
 
-
+Best subsets is a search algorithm that starts with all possible predictors and then goes through every possible model to help us find the most optimal model. We decided to use this instead of LASSO due to wanting to focus more on the relationship of the predictors than out of sample prediction that LASSO would have helped us with. Overall both would have helped us with our multicollinearity problem, but beyond that we wanted to focus on that relationship between predictors and response.
 
 ```{r}
 
@@ -139,22 +140,21 @@ summary(lasso_cv)
 
 ## Optimal model
 
-
 ```{r}
 bb_team_optimal_fit <- lm(R ~ SLG + OBP + SB_success, data = bb_teams)
 bb_teams$fitted <- predict(bb_team_optimal_fit)
 summary(bb_team_optimal_fit)
 ```
 
-
-
+Using bestsubsets we tested all possible models using our six predictors using criterions of AIC, BIC, and adjusted R\^2. We wanted to minimize the amount of predictors specifically because we are concerned with high multicollinearity in our model. With a lot of the top adjusted R\^2 being very close to each other, and the best for BIC and the 5th best AIC with only three predictors, we decided the model above to be the best. With the model above we solved our original multicollinearity problem with a max VIF below 10 and the average VIF below 5. See appendix for VIF and LINE assumptions
 
 ## A new direction with AI
 
-We asked AI on its thoughts on how it could help us improve our model. This prompted the AI to reccomend using a mixed effects model, this was then used to run and see if we could find any effects that could have been caused by each Team, or each season. 
+We asked AI on its thoughts on how it could help us improve our model. This prompted the AI to reccomend using a mixed effects model, this was then used to run and see if we could find any effects that could have been caused by each Team, or each season.
 
 <details>
-<summary> Click here to view the AI Code output </summary>
+
+<summary>Click here to view the AI Code output</summary>
 
 ```{r}
 #| label: setup-mixed
@@ -165,7 +165,6 @@ theme_set(theme_minimal(base_size = 13))
 
 bb_teams <- bb_teams |> mutate(year_f = factor(yearID))
 ```
-
 
 ```{r}
 #| label: fig-ols-resid
@@ -322,13 +321,14 @@ Details are in the [AI-use record](ai-use.qmd).
 - **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
 
 ## Appendix {#appendix}
+
 The appendix includes additional diagnostic information on our optimal model:
 
 <details>
+
 <summary>Click to expand the appendix</summary>
 
-
-### LINE assumptions 
+### LINE assumptions
 
 This model follows assumptions that should be made in order to run linear regression as follows
 
@@ -361,7 +361,7 @@ qqnorm(resid(bb_team_optimal_fit)) ; qqline(resid(bb_team_optimal_fit), col = "#
 
 ```
 
-### Model diagnostics 
+### Model diagnostics
 
 ```{r}
 optimal_bb_teams <- bb_teams_reduced |> 
@@ -378,6 +378,5 @@ vif(bb_team_optimal_fit)
 max(vif(bb_team_optimal_fit))
 mean(vif(bb_team_optimal_fit))
 ```
-
 
 </details>

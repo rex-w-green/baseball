@@ -2769,6 +2769,7 @@ vertical-align: -.125em;
 <section id="lasso" class="level3">
 <h3 class="anchored" data-anchor-id="lasso">LASSO</h3>
 <p>LASSO is a shrinkage method that deliberately introduces a small amount of bias to the model in exchange for a small reduction in variance. It has the additional advantages of being able to shrink coefficients all the way to 0, it functions as a variable selection method, and it reduces the variance in the predictors.</p>
+<p>Best subsets is a search algorithm that starts with all possible predictors and then goes through every possible model to help us find the most optimal model. We decided to use this instead of LASSO due to wanting to focus more on the relationship of the predictors than out of sample prediction that LASSO would have helped us with. Overall both would have helped us with our multicollinearity problem, but beyond that we wanted to focus on that relationship between predictors and response.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -2911,6 +2912,7 @@ Multiple R-squared:  0.9063,    Adjusted R-squared:  0.9044
 F-statistic: 470.8 on 3 and 146 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
+<p>Using bestsubsets we tested all possible models using our six predictors using criterions of AIC, BIC, and adjusted R^2. We wanted to minimize the amount of predictors specifically because we are concerned with high multicollinearity in our model. With a lot of the top adjusted R^2 being very close to each other, and the best for BIC and the 5th best AIC with only three predictors, we decided the model above to be the best. With the model above we solved our original multicollinearity problem with a max VIF below 10 and the average VIF below 5. See appendix for VIF and LINE assumptions</p>
 </section>
 <section id="a-new-direction-with-ai" class="level2">
 <h2 class="anchored" data-anchor-id="a-new-direction-with-ai">A new direction with AI</h2>
