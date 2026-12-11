@@ -32,6 +32,8 @@ library(patchwork)
 library(glmnet)
 library(bestglm)
 library(leaps)
+library(lme4)
+library(lmerTest)   
 ```
 
 ```{r}
@@ -146,10 +148,58 @@ summary(bb_team_optimal_fit)
 
 ## A new direction with AI
 
-**Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
+We asked AI on its thoughts on how it could help us improve our model. This prompted the AI to reccomend using a mixed effects model, this was then used to run and see if we could find any effects that could have been caused by each Team, or each season. 
 
-```{r}
-# Implement the verified extension or show its most useful result.
+```{r AI_use, echo = FALSE}
+# 1. Setup: year as a factor, and confirm franchID handles the A's move
+bb_teams <- bb_teams |> mutate(year_f = factor(yearID))
+
+# 2. Do the OLS residuals show year or team structure?
+bb_teams_optimal <- broom::augment(bb_team_optimal_fit, data = bb_teams)
+
+ggplot(bb_teams_optimal, aes(x = year_f, y = .resid)) +
+  geom_boxplot() +
+  labs(x = "Season", y = "Residual", title = "OLS residuals by season")
+
+ggplot(bb_teams_optimal, aes(x = reorder(franchID, .resid), y = .resid)) +
+  geom_boxplot() +
+  coord_flip() +
+  labs(x = "Franchise", y = "Residual", title = "OLS residuals by franchise")
+
+# 3. Mixed-effects model: season fixed effect + franchise random intercept
+mixed_fit <- lmer(R ~ SLG + OBP + SB_success + year_f + (1 | franchID),
+                  data = bb_teams)
+summary(mixed_fit)
+
+# 4. ICC: share of unexplained variation that is franchise-to-franchise
+vc <- as.data.frame(VarCorr(mixed_fit))
+vc$vcov[1] / sum(vc$vcov)
+
+# 5. Franchise random effects (sanity check: do the extremes make baseball sense?)
+ranef(mixed_fit)$franchID |>
+  arrange(desc(`(Intercept)`))
+
+# 6. 10-fold CV using your existing folds
+rmse <- function(a, p) sqrt(mean((a - p)^2))
+
+cv_results <- map_dfr(1:10, \(k) {
+  train <- bb_teams[glmnet_fold_id != k, ]
+  test  <- bb_teams[glmnet_fold_id == k, ]
+
+  m_ols   <- lm(R ~ SLG + OBP + SB_success, data = train)
+  m_ols_y <- lm(R ~ SLG + OBP + SB_success + year_f, data = train)
+  m_mix   <- lmer(R ~ SLG + OBP + SB_success + year_f + (1 | franchID),
+                  data = train)
+
+  tibble(fold     = k,
+         ols      = rmse(test$R, predict(m_ols, test)),
+         ols_year = rmse(test$R, predict(m_ols_y, test)),
+         mixed    = rmse(test$R, predict(m_mix, test)))
+})
+
+colMeans(cv_results[, -1])
+
+
 ```
 
 Details are in the [AI-use record](ai-use.qmd).
