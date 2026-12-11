@@ -268,6 +268,10 @@ bind_rows(
 ```{r}
 #| label: tbl-cv
 #| tbl-cap: "10-fold cross-validated RMSE (runs) for each model"
+set.seed(20261210)
+glmnet_fold_id <- sample(
+  rep(seq_len(10), length.out = nrow(bb_teams))
+)
 
 rmse <- function(a, p) sqrt(mean((a - p)^2))
 
