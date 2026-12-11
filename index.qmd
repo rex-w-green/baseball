@@ -57,18 +57,15 @@ bb_teams_reduced <- bb_teams[, c("OBP", "SLG", "K_rate",
 bb_team_fit <- lm(R ~ SLG + OBP + K_rate, data = bb_teams)
 bb_teams$fitted <- predict(bb_team_fit)
 
-broom::tidy(bb_team_fit)
-broom::glance(bb_team_fit)
-
 ```
 
 ## Going beyond the baseline
 
-**Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
-
 ### Diagnostics and Robustness
 
 **Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
+
+We wanted to run some initial diagnostics on our model in order to be able to better understand our data. We especially wanted to check multicolinearity. We wanted to get an idea of any correlation between our predictions, as well as find the variance inflation factor for our model. 
 
 ```{r}
 bb_team_reduced_fit <- lm(R ~ OBP + SLG + K_rate + BB_to_K + HR_rate + SB_success, data = bb_teams_reduced)
@@ -82,10 +79,15 @@ corrplot::corrplot(cor(bb_teams_reduced |> select(-R) ),
   number.cex = 0.7)
 
 
-vif(bb_team_reduced_fit)
-max(vif(bb_team_reduced_fit))
-mean(vif(bb_team_reduced_fit))
+vif(bb_team_reduced_fit) |> 
+  as.data.frame() |> 
+  knitr::kable()
+
+max_vif <- max(vif(bb_team_reduced_fit))
+mean_vif <- mean(vif(bb_team_reduced_fit))
 ```
+
+As we start, we are seeing a lot of issues with correlation and with vif. Multiple predictors that we have are correlated, which could produce issues with multicolinearity. This is also backed up by checking our vif for this model. Multiple predictors have a vif > 10, with our biggest vif being `r max_vif`. In addition to this our mean vif, `r mean_vif` is greater than 5. We would want to consider running best subsets to find the best predictors to use for our model that would avoid these issues.
 
 ### LASSO
 LASSO is a shrinkage method that deliberately introduces a small amount of bias to the model in exchange for a small reduction in variance. It has the additional advantages of being able to shrink coefficients all the way to 0, it functions as a variable selection method, and it reduces the variance in the predictors.
