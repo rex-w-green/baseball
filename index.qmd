@@ -63,32 +63,32 @@ bb_teams$fitted <- predict(bb_team_fit)
 g1 <- bb_teams_reduced |> 
   ggplot(aes(x = OBP, y = R)) +
   geom_point() +
-  geom_smooth(se = F) +
+  geom_smooth(se = F, method = "lm") +
   labs(title = "Runs vs OBP Scatterplot", x = "On Base Percentage", y = "Runs")
 g2 <- bb_teams_reduced |> 
   ggplot(aes(x = SLG, y = R)) +
   geom_point()+
-  geom_smooth(se = F) +
+  geom_smooth(se = F, method = "lm") +
   labs(title = "Runs vs SLG Scatterplot", x = "Slugging Percentage", y = "Runs")
 g3 <- bb_teams_reduced |> 
   ggplot(aes(x = K_rate, y = R)) +
   geom_point()+
-  geom_smooth(se = F) +
+  geom_smooth(se = F, method = "lm") +
   labs(title = "Runs vs K_rate Scatterplot", x = "Strikeout Percentage", y = "Runs")
 g4 <- bb_teams_reduced |> 
   ggplot(aes(x = BB_to_K, y = R)) + 
   geom_point() +
-  geom_smooth(se = F) +
+  geom_smooth(se = F, method = "lm") +
   labs(title = "Runs vs BB_to_K Scatterplot", x = "Strike out to Walk Rate", y = "Runs")
 g5 <- bb_teams_reduced |> 
   ggplot(aes(x = HR_rate, y = R)) +
   geom_point()+
-  geom_smooth(se = F) +
+  geom_smooth(se = F, method = "lm") +
   labs(title = "Runs vs HR_rate Scatterplot", x = "Homerun Rate", y = "Runs")
 g6 <- bb_teams_reduced |> 
   ggplot(aes(x = SB_success, y = R)) +
   geom_point()+
-  geom_smooth(se = F) +
+  geom_smooth(se = F, method = "lm") +
   labs(title = "Runs vs SB_success Scatterplot", x = "Stolen Base Success Rate", y = "Runs")
 ```
 
@@ -98,11 +98,11 @@ Below are shown the scatterplots for each of our 6 predictors compared to our re
 <summary> Click to view Scatterplots </summary>
 
 ```{r plots}
-#| fig-height: 3
-#| fig-width: 5
-g1 + g2
-g3 + g4
-g5 + g6
+#| fig-width: 10
+#| fig-height: 3.5
+#| out-width: 100%
+g1 + g2 + g3
+g4 + g5 + g6
 ```
 
 </details>
