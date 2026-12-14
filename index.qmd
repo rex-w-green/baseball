@@ -90,8 +90,6 @@ g6 <- bb_teams_reduced |>
 
 Below are shown the scatterplots for each of our 6 predictors compared to our response variable to be able to visually map our predictors. 
 
-<details>
-<summary> Click to view Scatterplots </summary>
 
 ```{r plots}
 #| fig-width: 10
@@ -101,7 +99,7 @@ g1 + g2 + g3
 g4 + g5 + g6
 ```
 
-</details>
+
 
 ## Going beyond the baseline
 
